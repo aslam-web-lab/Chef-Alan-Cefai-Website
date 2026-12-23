@@ -18,7 +18,7 @@ const words = ['Savour.', 'Share.', 'Remember.']; // the typing words
     <div class="hero__art">
       <div class="hero__glow"></div>
       <div class="hero__frame">
-        <Photo name="chef-alan" alt="Chef Alan Cefai in a white chef jacket at a kitchen counter" priority class="hero__main" sizes="(min-width: 1024px) 440px, 90vw" position="50% 25%" />
+        <Photo name="chef-alan" alt="Chef Alan Cefai in a white chef jacket at a kitchen counter" priority class="hero__main" sizes="(min-width: 1024px) 440px, 90vw" position="50% 15%" />
         <Photo name="baked-camembert" alt="Plated starter of baked camembert and grilled courgette" priority class="hero__dish" sizes="220px" />
         <div class="hero__sign"><b>I’m Alan.</b><span>I plan your menu and I cook it.</span></div>
       </div>
@@ -37,7 +37,8 @@ const words = ['Savour.', 'Share.', 'Remember.']; // the typing words
   .hero__grid { display: grid; grid-template-columns: 1.08fr 0.82fr; grid-template-areas: 'copy art' 'cta art' 'facts facts'; gap: 1.3rem clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .hero__copy { grid-area: copy; }
   .hero__cta { grid-area: cta; }
-  .hero__art { grid-area: art; position: relative; justify-self: center; width: min(100%, 30rem); }
+  .hero__cta :global(p.note) { margin-top: 1.15rem; }
+  .hero__art { grid-area: art; position: relative; justify-self: center; width: min(100%, 30rem); display: flex; flex-direction: column; gap: 1.25rem; }
   .hero__copy > :global(* + *) { margin-top: 1.3rem; }
   h1 { font-size: clamp(2.7rem, 5.1vw, 4.4rem); }
   .type { display: inline-grid; vertical-align: bottom; }
@@ -46,9 +47,9 @@ const words = ['Savour.', 'Share.', 'Remember.']; // the typing words
   .type__word { display: inline-flex; align-items: center; justify-self: start; white-space: nowrap; }
   .type i { width: 3px; height: 0.8em; margin-left: 0.08em; border-radius: 2px; background: var(--gold); animation: blink 1s steps(2, jump-none) infinite; }
   @keyframes blink { to { opacity: 0; } }
-  .hero__frame { position: relative; margin: 0 0 1.25rem 2.5rem; }
+  .hero__frame { position: relative; margin-left: 2.5rem; }
   .hero__glow { position: absolute; inset: 5% -8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(221 185 95 / 0.4), transparent); }
-  .hero__frame :global(.hero__main) { aspect-ratio: 4 / 3; border-radius: 1.5rem; box-shadow: 0 30px 70px -30px rgb(42 36 32 / 0.6); }
+  .hero__frame :global(.hero__main) { aspect-ratio: 1 / 1; border-radius: 1.5rem; box-shadow: 0 30px 70px -30px rgb(42 36 32 / 0.6); }
   .hero__frame :global(.hero__dish) { position: absolute; left: -2.5rem; bottom: -0.75rem; width: 38%; aspect-ratio: 4 / 5; border: 6px solid var(--background); border-radius: 1.25rem; box-shadow: 0 18px 40px -16px rgb(42 36 32 / 0.5); animation: float 6s ease-in-out infinite; }
   @keyframes float { 50% { transform: translateY(-7px); } }
   .hero__sign { position: absolute; right: 0.75rem; bottom: 0.75rem; max-width: 55%; padding: 0.7rem 0.95rem; border-radius: 0.9rem; background: rgb(23 25 15 / 0.86); color: #fff; font-size: 0.82rem; line-height: 1.45; }
@@ -59,6 +60,13 @@ const words = ['Savour.', 'Share.', 'Remember.']; // the typing words
   .hero__facts :global(svg) { flex: none; color: var(--gold-text); }
   small { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
   li b { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.4; }
+  @media (min-width: 1024px) {
+    /* The photo fills the two left rows so it runs tall, and the trust
+       card ends on the same line as the buttons and note. */
+    .hero__art { align-self: stretch; }
+    .hero__frame { flex: 1; min-height: 20rem; }
+    .hero__frame :global(.hero__main) { height: 100%; aspect-ratio: auto; }
+  }
   @media (min-width: 640px) and (max-width: 1023px) { h1 { font-size: 3.4rem; } }
   @media (max-width: 1023px) {
     .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'art' 'cta' 'facts'; }
