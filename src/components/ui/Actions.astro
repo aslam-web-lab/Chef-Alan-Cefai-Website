@@ -1,0 +1,12 @@
+---
+/* The two main buttons. */
+import Icon from './Icon.astro';
+import { site } from '../../data/site';
+interface Props { second?: boolean; onDark?: boolean; note?: boolean; query?: string; place?: string }
+const { second = true, onDark = false, note = false, query = '', place = 'page' } = Astro.props;
+---
+<div class="actions">
+  <a class={`btn ${onDark ? 'btn--light' : 'btn--primary'}`} href={`/book/${query}`} data-track="book_click" data-place={place}><Icon name="calendar" size={20} />{site.ctaMain}</a>
+  {second && <a class={`btn ${onDark ? 'btn--outline' : 'btn--ghost'}`} href="/menus/">{site.ctaSecond}</a>}
+</div>
+{note && <p class="note" style={onDark ? 'color:#e9e2d4' : ''}>{site.ctaNote}</p>}

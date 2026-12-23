@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Photo from '../../components/ui/Photo.astro';
+import Faq from '../../components/ui/Faq.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getService } from '../../data/services';
+import { site } from '../../data/site';
+export async function getStaticPaths() { return (await getCollection('journal', (p) => !p.data.draft)).map((post) => ({ params: { slug: post.id }, props: { post } })); }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const crumbs: [string, string][] = [['Journal', '/journal/'], [d.title, `/journal/${post.id}/`]];
+const url = new URL(`/journal/${post.id}/`, Astro.site).href, base = Astro.site!.href;
+const minutes = Math.max(2, Math.round((post.body?.split(/\s+/).length ?? 0) / 200));
+const when = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const service = getService(d.service);
+const schema = [{ '@type': 'BlogPosting', '@id': `${url}#article`, headline: d.title, description: d.description, url, mainEntityOfPage: { '@id': `${url}#page` }, image: `${base}og.jpg`, datePublished: d.date.toISOString().slice(0, 10), dateModified: (d.updated ?? d.date).toISOString().slice(0, 10), author: { '@id': `${base}#person` }, publisher: { '@id': `${base}#business` }, inLanguage: 'en' }];
+---
+<Base title={d.seoTitle} description={d.description} type="article" crumbs={crumbs} faqs={d.faqs} schema={schema}>
+  <section class="pagehead"><div class="container"><Breadcrumbs items={crumbs} /><div class="split"><div class="stack"><p class="kicker">{d.topic}</p><h1>{d.title}</h1><p class="muted">By <a class="textlink" href="/about/">{site.name}</a> · <time datetime={d.date.toISOString().slice(0, 10)}>{when}</time> · {minutes} min read</p></div><Photo name={d.photo} alt={d.photoAlt} ratio="3/2" priority sizes="(min-width: 900px) 560px, 100vw" /></div></div></section>
+  <section class="section"><div class="container art">
+    <div><div class="card short"><h2>Short answer</h2><p>{d.short}</p></div><div class="prose"><Content /></div></div>
+    <aside><nav class="card" aria-label="On this page"><h2>On this page</h2><ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+      {service && <a class="card card--lift rel" href={`/services/${service.slug}/`}><span class="icon"><Icon name={service.icon} /></span><h2>{service.name}</h2><p class="muted">{service.short}</p><span class="link">See the service <Icon name="arrow" size={18} /></span></a>}</aside>
+  </div></section>
+  <div class="band"><Faq items={d.faqs} title="More Questions," accent="Short Answers" /></div>
+  <div class="gap"></div>
+  <CtaBand title="Planning a Dinner?" text="Tell me the date and who is coming. I will help you with the rest." />
+</Base>
+<style>
+  h1 { font-size: clamp(2.3rem, 4vw, 3.5rem); }
+  .art { display: grid; grid-template-columns: minmax(0, 44rem) 19rem; justify-content: space-between; gap: 3rem; align-items: start; }
+  .short { margin-bottom: 2.5rem; border-left: 4px solid var(--gold); } .short h2, aside h2 { font-size: 1.5rem; margin-bottom: 0.4rem; } .short p { font-size: 1.05rem; }
+  aside { position: sticky; top: calc(var(--header) + 1.5rem); display: grid; gap: 1rem; }
+  aside li a { display: block; padding: 0.45rem 0; font-size: 0.91rem; line-height: 1.45; color: var(--muted); } aside li a:hover { color: var(--gold-text); }
+  .rel h2 { margin-top: 0.8rem; } .rel p { font-size: 0.9rem; }
+  @media (max-width: 1023px) { .art { grid-template-columns: minmax(0, 1fr); } aside { position: static; grid-row: 1; } .rel { display: none; } .art > div { grid-row: 2; } }
+</style>

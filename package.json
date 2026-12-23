@@ -1,0 +1,20 @@
+{
+  "name": "chef-alan-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "astro": "^7.5.3"
+  }
+}

@@ -1,0 +1,54 @@
+---
+/* One template for all dish pages. The words are in src/data/dishes.ts */
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Actions from '../../components/ui/Actions.astro';
+import Photo from '../../components/ui/Photo.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Heading from '../../components/ui/Heading.astro';
+import DishCard from '../../components/ui/DishCard.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import Faq from '../../components/ui/Faq.astro';
+import { dishes, dishesWithPage, categoryName, type Dish } from '../../data/dishes';
+export const getStaticPaths = () => dishesWithPage.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+const { d } = Astro.props as { d: Dish };
+const p = d.page!;
+const crumbs: [string, string][] = [['Menus', '/menus/'], [d.name, `/menus/${d.slug}/`]];
+const more = [...dishes.filter((x) => x.slug !== d.slug && x.category === d.category), ...dishes.filter((x) => x.category !== d.category)].slice(0, 3);
+const query = `?dish=${encodeURIComponent(d.name)}`;
+---
+<Base title={`${d.name} | Private Chef Alan Cefai`} description={p.description} crumbs={crumbs} faqs={p.faqs}>
+  <section class="top"><div class="container"><Breadcrumbs items={crumbs} light />
+    <div class="split">
+      <div class="stack"><p class="kicker">{categoryName(d.category)}</p><h1>{d.name}</h1><p class="lead">{d.text}</p><Actions onDark query={query} place="dish-hero" /></div>
+      <Photo name={d.photo} alt={d.alt} ratio="5/4" priority sizes="(min-width: 900px) 560px, 100vw" />
+    </div>
+    <dl>{d.facts.map(([v, l]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+  </div></section>
+  <section class="section"><div class="container body">
+    <div class="stack"><h2>What It Is</h2><p class="answer">{p.dish}</p>
+      <h2 class="sp">How It Is Made</h2><ol>{p.made.map((m, i) => <li><span>{i + 1}</span>{m}</li>)}</ol></div>
+    <aside class="card stack"><h2>How to Serve It</h2><p>{p.serve}</p><h3>Good for</h3><ul class="ticks">{p.occasions.map((o) => <li><Icon name="check" size={17} />{o}</li>)}</ul></aside>
+  </div></section>
+  <CtaBand title="Want This on Your Table?" text="Tell me the date and the number of guests. I will build the rest of the menu around it." />
+  <div class="band"><Faq items={p.faqs} title="Questions About" accent="This Dish" /></div>
+  <section class="section"><div class="container"><Heading title="More From" accent="the Kitchen" /><div class="grid grid--3">{more.map((m) => <DishCard dish={m} />)}</div></div></section>
+</Base>
+<style>
+  .top { padding-block: clamp(1.25rem, 2.5vw, 2rem) clamp(2.5rem, 5vw, 4rem); background: var(--panel); color: #fff; }
+  .top nav { margin-bottom: 1.75rem; }
+  .top .kicker { color: #e7c878; } .top .lead { color: #ece5d8; }
+  .top :global(.photo) { border-radius: 1.5rem; box-shadow: 0 30px 70px -30px #000; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid rgb(255 255 255 / 0.2); }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1.3rem 1rem 0 0; }
+  dd { margin: 0; font: 700 clamp(1.4rem, 2.8vw, 2.1rem)/1.15 var(--font-heading); color: #e7c878; font-variant-numeric: lining-nums; }
+  dt { font-size: 0.86rem; color: #ece5d8; margin-top: 0.2rem; }
+  .body { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .body h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .sp { margin-top: 2.6rem !important; }
+  ol { display: grid; gap: 1rem; }
+  ol li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; align-items: start; }
+  ol span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tint-gold); color: var(--gold-text); font: 700 1.2rem/1 var(--font-heading); }
+  aside { padding: 1.9rem; }
+  @media (max-width: 899px) { .body { grid-template-columns: minmax(0, 1fr); } }
+</style>

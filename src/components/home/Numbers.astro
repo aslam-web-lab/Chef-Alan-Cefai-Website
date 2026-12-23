@@ -1,0 +1,19 @@
+---
+import Heading from '../ui/Heading.astro';
+import { stats, statsNote } from '../../data/site';
+---
+<section class="section band">
+  <div class="container">
+    <Heading kicker="Trusted at the table" title="25 Years of Cooking," accent="One Chef You Can Call" center />
+    <ul class="grid grid--4">{stats.map((s) => <li class="card reveal"><strong class="gradient" data-count={s.value}>{s.value}</strong><h3>{s.label}</h3><p>{s.note}</p></li>)}</ul>
+    <p class="note">{statsNote}</p>
+  </div>
+</section>
+<style>
+  li { text-align: center; }
+  strong { display: inline-block; font: 700 clamp(2.6rem, 5vw, 3.9rem)/1 var(--font-heading); font-variant-numeric: lining-nums; }
+  h3 { margin-top: 0.4rem; font: 600 1rem/1.4 var(--font-body); letter-spacing: 0; }
+  p { margin-top: 0.4rem; font-size: 0.88rem; line-height: 1.55; color: var(--muted); }
+  .note { text-align: center; margin-top: 1.25rem; }
+  @media (max-width: 639px) { li { padding: 1.2rem 0.8rem; } li p { font-size: 0.82rem; } }
+</style>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Icon from '../components/ui/Icon.astro';
+import Faq from '../components/ui/Faq.astro';
+import ContactBlock from '../components/sections/ContactBlock.astro';
+import Heading from '../components/ui/Heading.astro';
+import { contactFaqs } from '../data/faqs';
+import { places } from '../data/nav';
+import { site, whatsappUrl } from '../data/site';
+const crumbs: [string, string][] = [['Contact', '/contact/']];
+const ways = [
+  { icon: 'calendar', title: 'Book a date', text: 'Best when you know the day and the guest count.', cta: 'Open the booking form', href: '/book/', t: 'book_click' },
+  { icon: 'whatsapp', title: 'WhatsApp', text: 'Good for quick questions and photos of your kitchen.', cta: site.phoneDisplay, href: whatsappUrl(), t: 'whatsapp_click' },
+  { icon: 'phone', title: 'Call', text: 'Please call if a guest has a severe allergy.', cta: site.phoneDisplay, href: `tel:${site.phoneLink}`, t: 'phone_click' },
+  { icon: 'mail', title: 'Email', text: 'Best for longer plans and company events.', cta: 'Write an email', href: `mailto:${site.email}`, t: 'email_click' },
+];
+---
+<Base title="Contact Chef Alan Cefai | West Cork & Malta" description="Call, WhatsApp or email Chef Alan Cefai to plan a private dinner, yacht menu, BBQ or food order in West Cork, Ireland, or in Malta." crumbs={crumbs} faqs={contactFaqs} pageType="ContactPage">
+  <section class="pagehead pagehead--center"><div class="container"><Breadcrumbs items={crumbs} /><h1>Talk to <span class="gradient">Chef Alan</span></h1><p class="lead" style="margin-top:1.2rem">You speak with the person who cooks. Choose the way that suits you.</p>
+    <div class="grid grid--4 ways">{ways.map((w) => <a class="card card--lift" href={w.href} data-track={w.t} data-place="contact" target={w.href.startsWith('https') ? '_blank' : undefined} rel={w.href.startsWith('https') ? 'noopener' : undefined}><span class="icon"><Icon name={w.icon} /></span><h2>{w.title}</h2><p class="muted">{w.text}</p><span class="link">{w.cta}</span></a>)}</div></div></section>
+  <ContactBlock title="Send a" accent="Short Message" />
+  <section class="section"><div class="container"><Heading kicker="Where I cook" title="Two Places," accent="One Kitchen" center />
+    <div class="grid grid--2">{places.map(([l, h], i) => <a class="card card--lift place reveal" href={h}><span class="icon"><Icon name="pin" /></span><div><h3>{l}</h3><p class="muted">{i === 0 ? `My new base from ${site.irelandStart}, including the Dunmanway and Bantry areas.` : 'Homes, villas and yachts. Ask with your date, as my base moves in January 2027.'}</p><span class="link">Private chef in {l} <Icon name="arrow" size={18} /></span></div></a>)}</div></div></section>
+  <div class="band"><Faq items={contactFaqs} /></div>
+</Base>
+<style>
+  .ways { margin-top: 2.5rem; text-align: left; }
+  .ways a { display: flex; flex-direction: column; } .ways h2 { font-size: 1.5rem; margin-top: 0.9rem; } .ways p { font-size: 0.9rem; line-height: 1.55; margin-top: 0.25rem; } .ways .link { margin-top: auto; padding-top: 0.4rem; }
+  .place { display: flex; gap: 1.1rem; } .place h3 { font-size: 1.8rem; }
+  @media (max-width: 539px) { .ways { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/ui/Icon.astro';
+---
+<Base title="Page Not Found | Chef Alan Cefai" description="This page does not exist. Go to the menus, services or booking page." noindex>
+  <section class="section container lost"><Icon name="plate" size={96} /><h1>This Plate <span class="gradient">Is Empty</span></h1><p class="lead">The page you wanted has moved or never existed. Try one of these.</p><div class="actions"><a class="btn btn--primary" href="/menus/">See the Menus</a><a class="btn btn--ghost" href="/services/">Services</a><a class="btn btn--ghost" href="/book/">Book Chef Alan</a></div></section>
+</Base>
+<style>.lost { display: grid; justify-items: center; align-content: center; gap: 1.25rem; min-height: 75vh; text-align: center; } .lost > :global(svg) { color: var(--gold); } .actions { justify-content: center; }</style>

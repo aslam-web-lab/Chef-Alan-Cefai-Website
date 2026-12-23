@@ -1,0 +1,119 @@
+---
+/* One form for the whole site.
+   mode="short": Contact page and contact blocks. mode="steps": Book page. */
+import Icon from '../ui/Icon.astro';
+import { services } from '../../data/services';
+interface Props { mode?: 'short' | 'steps'; service?: string }
+const { mode = 'short', service } = Astro.props;
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+const steps = mode === 'steps';
+const occasions = ['Dinner at home', 'Birthday', 'Engagement or wedding', 'Anniversary', 'Holiday or yacht trip', 'Company event', 'Christmas or Easter', 'Something else'];
+const names = ['Your event', 'The food', 'Your details'];
+---
+<form class="form card" data-enquiry data-key={key || undefined} novalidate id={steps ? 'booking-form' : 'enquiry-form'}>
+  <noscript><p class="form__note">This form needs JavaScript. You can also write on WhatsApp or by email.</p></noscript>
+  {steps && <ol class="dots">{names.map((n, i) => <li data-dot class={i === 0 ? 'is-on' : ''}><span>{i + 1}</span>{n}</li>)}</ol>}
+  <input class="sr-only" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  {steps ? (
+    <Fragment>
+      <fieldset data-form-step>
+        <legend tabindex="-1">Where and when?</legend>
+        <div class="fields">
+          <p class="f"><label for="b-date">Date</label><input id="b-date" name="date" type="date" required data-need="Please choose a date. A rough date is fine." aria-describedby="b-date-error" /><span class="err" id="b-date-error"></span></p>
+          <p class="f"><label for="b-time">Time <small>(optional)</small></label><input id="b-time" name="time" type="time" /></p>
+          <p class="f"><label for="b-guests">Number of guests</label><input id="b-guests" name="guests" type="number" min="1" inputmode="numeric" required data-need="Please add the number of guests." aria-describedby="b-guests-error" /><span class="err" id="b-guests-error"></span></p>
+          <p class="f"><label for="b-place">Kind of place</label><select id="b-place" name="place"><option value="">Choose one</option><option>My home</option><option>Holiday home or villa</option><option>Yacht or boat</option><option>Office or venue</option><option>Food order only</option></select></p>
+          <p class="f f--wide"><label for="b-location">Town or Eircode</label><input id="b-location" name="location" type="text" autocomplete="off" required data-need="Please add the town, area or Eircode." aria-describedby="b-location-error" /><span class="err" id="b-location-error"></span></p>
+        </div>
+        <div class="form__nav"><button class="btn btn--primary" type="button" data-next-step>Next: the food <Icon name="arrow" size={18} /></button></div>
+      </fieldset>
+      <fieldset data-form-step>
+        <legend tabindex="-1">What would you like to eat?</legend>
+        <div class="fields">
+          <p class="f"><label for="b-service">Service</label><select id="b-service" name="service"><option value="">Not sure yet</option>{services.map((s) => <option data-slug={s.slug}>{s.name}</option>)}</select></p>
+          <p class="f"><label for="b-occasion">Occasion</label><select id="b-occasion" name="occasion"><option value="">Choose one</option>{occasions.map((o) => <option>{o}</option>)}</select></p>
+          <p class="f f--wide"><label for="b-dishes">Dishes you like <small>(optional)</small></label><input id="b-dishes" name="dishes" type="text" /><span class="hint">Your picks from the Menus page appear here.</span></p>
+          <p class="f f--wide"><label for="b-diet">Allergies and dietary needs</label><textarea id="b-diet" name="diet" rows="3"></textarea><span class="hint">Write “none” if there are none. For a severe allergy, please also call before you book.</span></p>
+        </div>
+        <div class="form__nav"><button class="btn btn--ghost" type="button" data-prev-step><Icon name="back" size={18} /> Back</button><button class="btn btn--primary" type="button" data-next-step>Next: your details <Icon name="arrow" size={18} /></button></div>
+      </fieldset>
+      <fieldset data-form-step>
+        <legend tabindex="-1">How can Chef Alan reach you?</legend>
+        <div class="fields">
+          <p class="f f--wide"><label for="b-name">Name</label><input id="b-name" name="name" type="text" autocomplete="name" required data-need="Please add your name." aria-describedby="b-name-error" /><span class="err" id="b-name-error"></span></p>
+          <p class="f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required data-need="Please add your email." aria-describedby="b-email-error" /><span class="err" id="b-email-error"></span></p>
+          <p class="f"><label for="b-phone">Phone or WhatsApp <small>(optional)</small></label><input id="b-phone" name="phone" type="tel" autocomplete="tel" /></p>
+          <p class="f f--wide"><label for="b-contact">Best way to reply</label><select id="b-contact" name="contact"><option>Email</option><option>WhatsApp</option><option>Phone call</option></select></p>
+          <p class="f f--wide"><label for="b-message">Anything else? <small>(optional)</small></label><textarea id="b-message" name="message" rows="3"></textarea></p>
+          <p class="f f--wide f--check"><input id="b-consent" name="consent" type="checkbox" required data-need="Please tick this box so we may use your details." aria-describedby="b-consent-error" /><label for="b-consent">Chef Alan may use these details, including any allergy information, to answer my enquiry. See the <a class="textlink" href="/privacy/">privacy page</a>.</label><span class="err" id="b-consent-error"></span></p>
+        </div>
+        <div class="form__nav"><button class="btn btn--ghost" type="button" data-prev-step><Icon name="back" size={18} /> Back</button></div>
+        <div class="form__send"><slot name="send" />
+          {key && <button class="btn btn--primary" type="submit">Send Enquiry</button>}
+          <button class:list={['btn', key ? 'btn--ghost' : 'btn--primary']} type="button" data-send="whatsapp"><Icon name="whatsapp" size={20} />Send on WhatsApp</button>
+          <button class="btn btn--ghost" type="button" data-send="email"><Icon name="mail" size={20} />Send by email</button>
+        </div>
+      </fieldset>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <div class="fields">
+        <p class="f"><label for="s-name">Name</label><input id="s-name" name="name" type="text" autocomplete="name" required data-need="Please add your name." aria-describedby="s-name-error" /><span class="err" id="s-name-error"></span></p>
+        <p class="f"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required data-need="Please add your email." aria-describedby="s-email-error" /><span class="err" id="s-email-error"></span></p>
+        <p class="f"><label for="s-date">Date <small>(if you know it)</small></label><input id="s-date" name="date" type="date" aria-describedby="s-date-error" /><span class="err" id="s-date-error"></span></p>
+        <p class="f"><label for="s-guests">Guests</label><input id="s-guests" name="guests" type="number" min="1" inputmode="numeric" aria-describedby="s-guests-error" /><span class="err" id="s-guests-error"></span></p>
+        <p class="f"><label for="s-location">Town or Eircode</label><input id="s-location" name="location" type="text" /></p>
+        <p class="f"><label for="s-service">Service</label><select id="s-service" name="service"><option value="">Not sure yet</option>{services.map((s) => <option data-slug={s.slug} selected={s.slug === service}>{s.name}</option>)}</select></p>
+        <p class="f f--wide"><label for="s-message">Tell me about your plans</label><textarea id="s-message" name="message" rows="4" placeholder="The occasion, food you love, dietary needs"></textarea></p>
+        <p class="f f--wide f--check"><input id="s-consent" name="consent" type="checkbox" required data-need="Please tick this box so we may use your details." aria-describedby="s-consent-error" /><label for="s-consent">Chef Alan may use these details, including any allergy information, to answer me. See the <a class="textlink" href="/privacy/">privacy page</a>.</label><span class="err" id="s-consent-error"></span></p>
+      </div>
+      <div class="form__send">
+        {key && <button class="btn btn--primary" type="submit">Send Enquiry</button>}
+        <button class:list={['btn', key ? 'btn--ghost' : 'btn--primary']} type="button" data-send="whatsapp"><Icon name="whatsapp" size={20} />Send on WhatsApp</button>
+        <button class="btn btn--ghost" type="button" data-send="email"><Icon name="mail" size={20} />Send by email</button>
+      </div>
+    </Fragment>
+  )}
+  <p class="form__status" data-status role="status" tabindex="-1" hidden></p>
+</form>
+<style>
+  .form { padding: clamp(1.25rem, 3vw, 2.1rem); scroll-margin-top: calc(var(--header) + 1rem); }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  fieldset + fieldset { margin-top: 2rem; }
+  .form:global(.is-stepped) fieldset { margin-top: 0; }
+  .form:not(:global(.is-stepped)) .form__nav { display: none; }
+  legend { font: 700 1.9rem/1.15 var(--font-heading); margin-bottom: 1.25rem; padding: 0; outline: none; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .f { display: grid; align-content: start; gap: 0.4rem; min-width: 0; }
+  .f--wide { grid-column: 1 / -1; }
+  label { font-size: 0.9rem; font-weight: 600; line-height: 1.5; }
+  label small { font-size: 0.84rem; font-weight: 400; color: var(--muted); }
+  input:not([type='checkbox']), select, textarea { width: 100%; min-width: 0; min-height: 48px; padding: 0.7rem 0.9rem; border: 1px solid color-mix(in srgb, var(--muted) 65%, var(--border)); border-radius: 0.65rem; background-color: var(--background); transition: border-color 0.2s, box-shadow 0.2s; }
+  input[type='date'], input[type='time'] { -webkit-appearance: none; appearance: none; }
+  select, input:not([type='checkbox']) { height: 50px; }
+  textarea { resize: vertical; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--tint-gold), 0 0 0 1px var(--gold); }
+  [aria-invalid] { border-color: var(--danger) !important; }
+  .err { color: var(--danger); font-size: 0.85rem; font-weight: 600; line-height: 1.45; }
+  .err:empty { display: none; }
+  .hint { font-size: 0.84rem; line-height: 1.5; color: var(--muted); }
+  .f--check { grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; align-items: start; }
+  .f--check label { font-weight: 400; }
+  .f--check input { width: 1.3rem; height: 1.3rem; margin-top: 0.1rem; accent-color: var(--primary); }
+  .f--check .err { grid-column: 2; }
+  .form__nav { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+  .form__send { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+  .form__send .btn { flex: 1 1 13rem; }
+  .form__status { margin-top: 1.1rem; padding: 0.9rem 1.1rem; border-radius: 0.65rem; background: var(--tint-gold); font-weight: 600; font-size: 0.93rem; line-height: 1.55; }
+  .form__status[data-type='ok'] { background: color-mix(in srgb, var(--success) 16%, transparent); }
+  .form__status[data-type='bad'] { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+  .form__note { margin-bottom: 1rem; }
+  .dots { display: none; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1.75rem; }
+  .form:global(.is-stepped) .dots { display: grid; }
+  .dots li { padding-top: 0.75rem; border-top: 4px solid var(--border); font-size: 0.86rem; font-weight: 600; color: var(--muted); line-height: 1.4; transition: border-color 0.3s, color 0.3s; }
+  .dots li:global(.is-on) { border-color: var(--gold); color: var(--foreground); }
+  .dots span { margin-right: 0.4rem; color: var(--gold-text); }
+  @media (max-width: 539px) { .fields { grid-template-columns: minmax(0, 1fr); } .form__nav .btn { flex: 1 1 auto; } }
+</style>

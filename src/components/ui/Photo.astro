@@ -1,0 +1,16 @@
+---
+/* Shows a photo from src/assets/photos by its file name (without .jpg).
+   To change a photo: replace the file and keep the same name.
+   If the file is missing, a neutral frame is shown instead. */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+interface Props { name: string; alt: string; sizes?: string; priority?: boolean; ratio?: string; class?: string; position?: string }
+const { name, alt, sizes = '(min-width: 1024px) 33vw, 100vw', priority = false, ratio, class: cls = '', position } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const key = Object.keys(files).find((f) => f.split('/').pop()!.replace(/\.\w+$/, '') === name);
+const src = key ? files[key].default : null;
+const widths = src ? [...new Set([320, 480, 640, 900, 1280, 1600].filter((w) => w < src.width).concat(Math.min(src.width, 1920)))] : [];
+---
+<div class:list={['photo', cls, !src && 'photo--empty']} style={ratio && `aspect-ratio:${ratio}`} data-missing-photo={src ? undefined : name}>
+  {src ? <Image src={src} alt={alt} widths={widths} sizes={sizes} quality={80} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" style={position && `object-position:${position}`} /> : <Icon name="plate" size={64} />}
+</div>

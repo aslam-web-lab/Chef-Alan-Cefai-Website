@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Icon from '../components/ui/Icon.astro';
+import Faq from '../components/ui/Faq.astro';
+import EnquiryForm from '../components/sections/EnquiryForm.astro';
+import { bookFaqs } from '../data/faqs';
+import { site, whatsappUrl } from '../data/site';
+import { reviews } from '../data/reviews';
+const crumbs: [string, string][] = [['Book', '/book/']];
+const next = [['Alan reads your plans', 'He checks the date, the place and your guests.'], ['You get menu ideas', 'With a price for your own event.'], ['You change what you like', 'Swap dishes until the menu feels right.'], ['You both agree', 'Only then is the date booked.']];
+---
+<Base title="Book a Private Chef in West Cork & Malta | Chef Alan" description="Send your date, guest count, location and dietary needs to book Chef Alan Cefai for a private dinner, BBQ or event. No obligation." crumbs={crumbs} faqs={bookFaqs}>
+  <section class="pagehead"><div class="container"><Breadcrumbs items={crumbs} />
+    <h1>Book Chef Alan <span class="gradient">for Your Table</span></h1>
+    <p class="lead" style="margin:1.1rem 0 2.25rem">Three short steps. To book, share your date, location, guest count and dietary needs. Chef Alan replies with menu ideas and a quote.</p>
+    <div class="book"><EnquiryForm mode="steps" />
+      <aside><div class="panel"><h2>What Happens Next</h2><ol>{next.map(([t, d], i) => <li><span>{i + 1}</span><div><b>{t}</b><p>{d}</p></div></li>)}</ol></div>
+        <div class="card talk"><h2>Rather Talk?</h2><a class="link" href={`tel:${site.phoneLink}`} data-track="phone_click" data-place="book"><Icon name="phone" size={19} />{site.phoneDisplay}</a><a class="link" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="book"><Icon name="whatsapp" size={19} />WhatsApp</a></div>
+        <figure class="card"><blockquote>“{reviews[1].text.split('! ')[0]}!”</blockquote><figcaption class="muted">{reviews[1].name}, Facebook review</figcaption></figure>
+      </aside></div>
+  </div></section>
+  <Faq items={bookFaqs} />
+</Base>
+<style>
+  .book { display: grid; grid-template-columns: 1.65fr 1fr; gap: 1.5rem; align-items: start; }
+  aside { display: grid; gap: 1rem; }
+  aside h2 { font-size: 1.75rem; }
+  .panel { padding: 1.75rem; }
+  ol { display: grid; gap: 1rem; margin-top: 1.2rem; }
+  li { display: flex; gap: 0.9rem; }
+  li span { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border: 1px solid #e7c878; border-radius: 50%; color: #e7c878; font: 700 1.1rem/1 var(--font-heading); }
+  li b { font-weight: 600; line-height: 1.4; } li p { font-size: 0.9rem; color: #ece5d8; line-height: 1.5; }
+  .talk { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } .talk h2 { width: 100%; }
+  blockquote { font: 700 1.3rem/1.35 var(--font-heading); } figcaption { font-size: 0.87rem; margin-top: 0.5rem; }
+  @media (max-width: 1023px) { .book { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,33 @@
+---
+/* WhatsApp button (all screens) and the booking bar (phones and tablets) */
+import Icon from '../ui/Icon.astro';
+import { site, whatsappUrl } from '../../data/site';
+const isBook = Astro.url.pathname.startsWith('/book');
+---
+<aside class="wa" aria-label="WhatsApp" data-wa>
+  <div class="wa__bubble" data-wa-bubble hidden>
+    <button type="button" aria-label="Close message" data-wa-close><Icon name="close" size={16} /></button>
+    <p><b>Planning a dinner?</b><br />Send me your date.</p>
+  </div>
+  <a class="wa__btn" href={whatsappUrl()} target="_blank" rel="noopener" aria-label="WhatsApp Chef Alan" data-track="whatsapp_click" data-place="float"><Icon name="whatsapp" size={28} /></a>
+</aside>
+{!isBook && <aside class="mobile-bar" aria-label="Booking" data-bar inert><a class="btn btn--primary" href="/book/" data-track="book_click" data-place="mobile-bar"><Icon name="calendar" size={20} />{site.ctaMain}</a></aside>}
+<style>
+  .wa { position: fixed; right: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 40; transition: transform 0.35s var(--ease), opacity 0.3s; }
+  .wa__btn { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #17733f; color: #fff; box-shadow: 0 10px 26px -8px rgb(0 0 0 / 0.45); transition: transform 0.2s; }
+  .wa__btn:hover { transform: scale(1.06); }
+  .wa__bubble { position: absolute; right: 0; bottom: 4.3rem; width: 14rem; padding: 0.9rem 2.4rem 0.9rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 1rem 1rem 0.25rem 1rem; box-shadow: var(--shadow-hover); font-size: 0.9rem; line-height: 1.5; animation: bubble 0.4s var(--ease); }
+  .wa__bubble button { position: absolute; top: 0.2rem; right: 0.2rem; display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); }
+  @keyframes bubble { from { opacity: 0; transform: translateX(24px); } }
+  .mobile-bar { display: none; }
+  :global(.wa.is-away) { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media (max-width: 1023px) {
+    .wa { right: 1rem; }
+    .wa__btn { width: 3.2rem; height: 3.2rem; }
+    .mobile-bar { position: fixed; inset: auto 0 0; z-index: 39; display: block; padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--background) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--border); transform: translateY(110%); visibility: hidden; transition: transform 0.35s var(--ease), visibility 0.35s; }
+    .mobile-bar .btn { width: 100%; }
+    :global(.mobile-bar.is-up) { transform: none !important; visibility: visible !important; }
+    :global(.wa:has(+ .mobile-bar.is-up)) { transform: translateY(-4.4rem); }
+  }
+  @media (max-width: 767px) { .wa__bubble { display: none; } }
+</style>

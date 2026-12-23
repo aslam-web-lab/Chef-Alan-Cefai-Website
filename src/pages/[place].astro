@@ -1,0 +1,39 @@
+---
+/* West Cork and Malta pages. The words are in src/data/locations.ts */
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Actions from '../components/ui/Actions.astro';
+import Photo from '../components/ui/Photo.astro';
+import Icon from '../components/ui/Icon.astro';
+import Heading from '../components/ui/Heading.astro';
+import Faq from '../components/ui/Faq.astro';
+import DishCard from '../components/ui/DishCard.astro';
+import ContactBlock from '../components/sections/ContactBlock.astro';
+import { locations } from '../data/locations';
+import { services } from '../data/services';
+import { dishes } from '../data/dishes';
+export const getStaticPaths = () => locations.map((l) => ({ params: { place: l.slug }, props: { l } }));
+const { l } = Astro.props as { l: (typeof locations)[number] };
+const crumbs: [string, string][] = [[`Private chef in ${l.place}`, `/${l.slug}/`]];
+const wanted = l.place === 'Malta' ? ['rabbit-and-broad-beans', 'maltese-platter', 'charred-octopus'] : ['beef-short-ribs', 'porchetta', 'ricotta-lemon-ravioli'];
+const url = new URL(`/${l.slug}/`, Astro.site).href;
+const schema = [{ '@type': 'Service', '@id': `${url}#service`, name: `Private chef in ${l.place}`, serviceType: 'Private chef', description: l.answer, url, provider: { '@id': `${Astro.site!.href}#business` }, areaServed: l.schemaArea }];
+---
+<Base title={l.title} description={l.description} crumbs={crumbs} faqs={l.faqs} schema={schema}>
+  <section class="pagehead"><div class="container"><Breadcrumbs items={crumbs} /><div class="split">
+    <div class="stack"><p class="pill pill--live"><span class="dot"></span>{l.pill}</p><h1>{l.h1[0]} <span class="gradient">{l.h1[1]}</span></h1><p class="answer">{l.answer}</p><Actions place="location-hero" note /></div>
+    <Photo name={l.photo} alt={l.photoAlt} ratio="1/1" priority sizes="(min-width: 900px) 560px, 100vw" />
+  </div></div></section>
+  <section class="section"><div class="container secs">{l.sections.map((s) => <article class="reveal"><h2>{s.h2}</h2>{s.p.map((p) => <p class="muted">{p}</p>)}</article>)}</div></section>
+  <section class="section band"><div class="container"><Heading kicker="Services" title="What I Cook" accent={`in ${l.place}`} /><div class="grid grid--3">{services.map((s) => <a class="card card--lift svc reveal" href={`/services/${s.slug}/`}><span class="icon"><Icon name={s.icon} /></span><span><b>{s.name}</b><small>{s.bestFor}</small></span></a>)}</div></div></section>
+  <section class="section"><div class="container"><Heading kicker="On the plate" title="A Taste of" accent="the Menu" /><div class="grid grid--3">{wanted.map((w) => dishes.find((d) => d.slug === w)).filter((d) => !!d).map((d) => <DishCard dish={d!} />)}</div></div></section>
+  <div class="band"><Faq items={l.faqs} title="Private Chef in" accent={l.place} /></div>
+  <div class="contact"><ContactBlock title="Ask About" accent="Your Date" /></div>
+</Base>
+<style>
+  .secs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .secs h2 { font-size: 1.9rem; padding-top: 1.2rem; border-top: 2px solid var(--gold); } .secs p { margin-top: 0.8rem; }
+  .svc { display: flex; align-items: center; gap: 1rem; } .svc b { display: block; font-weight: 600; } .svc small { font-size: 0.87rem; color: var(--muted); line-height: 1.45; display: block; }
+  .contact :global(.band) { border: 0; background: none; }
+  @media (max-width: 899px) { .secs { grid-template-columns: minmax(0, 1fr); } }
+</style>

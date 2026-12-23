@@ -1,0 +1,10 @@
+---
+/* Section heading. "accent" is the part of the title with the colour blend. */
+interface Props { kicker?: string; title: string; accent?: string; center?: boolean; id?: string }
+const { kicker, title, accent, center = false, id } = Astro.props;
+---
+<div class:list={['heading', 'reveal', center && 'heading--center']}>
+  {kicker && <p class="kicker">{kicker}</p>}
+  <h2 id={id}>{title} {accent && <span class="gradient">{accent}</span>}</h2>
+  <slot />
+</div>

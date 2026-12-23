@@ -1,0 +1,59 @@
+---
+import Actions from '../ui/Actions.astro';
+import Photo from '../ui/Photo.astro';
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+const words = ['Savour.', 'Share.', 'Remember.']; // the typing words
+---
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <div class="chips"><span class="pill">Private Dining · Yachts · Celebrations</span><span class="pill pill--live"><span class="dot"></span>{site.availability}</span></div>
+      <h1><span class="sr-only">Private Chef in West Cork and Malta for Dinners You’ll Savour, Share and Remember</span>
+        <span aria-hidden="true">Private Chef in West Cork & Malta for Dinners You’ll <span class="type"><span class="type__space">Remember.</span><span class="type__word"><span class="gradient" data-typing={JSON.stringify(words)}>{words[0]}</span><i></i></span></span></span>
+      </h1>
+      <p class="lead">I plan the menu with you, bring the ingredients, then cook, plate and serve every course. You stay at the table with your guests.</p>
+      <Actions place="hero" note />
+    </div>
+    <div class="hero__art">
+      <div class="hero__glow"></div>
+      <Photo name="chef-alan" alt="Chef Alan Cefai preparing food in a professional kitchen" priority class="hero__main" sizes="(min-width: 1024px) 460px, 90vw" position="50% 18%" />
+      <Photo name="baked-camembert" alt="Plated starter of baked camembert and grilled courgette" priority class="hero__dish" sizes="220px" />
+      <div class="hero__sign"><b>I’m Alan.</b><span>I plan your menu and I cook it.</span></div>
+    </div>
+    <ul class="hero__facts card">
+      <li><Icon name="plate" /><span><small>Food</small><b>Maltese and Mediterranean</b></span></li>
+      <li><Icon name="pin" /><span><small>Where</small><b>Malta, and West Cork from {site.irelandStart}</b></span></li>
+      <li><Icon name="cap" /><span><small>Trained at</small><b>ITS Malta and Ashburton Chefs Academy</b></span></li>
+    </ul>
+  </div>
+</section>
+<style>
+  .hero { position: relative; overflow-x: clip; padding-block: clamp(2rem, 4.5vw, 4rem) clamp(3rem, 6vw, 5rem); background: radial-gradient(45rem 30rem at 95% 0, var(--tint-gold), transparent 70%), radial-gradient(40rem 28rem at 0 90%, var(--tint), transparent 70%); }
+  .hero__grid { display: grid; grid-template-columns: 1.08fr 0.82fr; gap: 2.25rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero__copy > :global(* + *) { margin-top: 1.3rem; }
+  h1 { font-size: clamp(2.7rem, 5.1vw, 4.4rem); }
+  .type { display: inline-grid; vertical-align: bottom; }
+  .type > * { grid-area: 1 / 1; }
+  .type__space { visibility: hidden; padding-right: 0.1em; }
+  .type__word { display: inline-flex; align-items: center; justify-self: start; white-space: nowrap; }
+  .type i { width: 3px; height: 0.8em; margin-left: 0.08em; border-radius: 2px; background: var(--gold); animation: blink 1s steps(2, jump-none) infinite; }
+  @keyframes blink { to { opacity: 0; } }
+  .hero__art { position: relative; justify-self: center; width: min(100%, 27rem); padding: 0 0 1.5rem 2.5rem; }
+  .hero__glow { position: absolute; inset: 5% -8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(221 185 95 / 0.4), transparent); }
+  .hero__art :global(.hero__main) { aspect-ratio: 4 / 5; border-radius: 1.5rem; box-shadow: 0 30px 70px -30px rgb(42 36 32 / 0.6); }
+  .hero__art :global(.hero__dish) { position: absolute; left: 0; bottom: 0; width: 43%; aspect-ratio: 4 / 5; border: 6px solid var(--background); border-radius: 1.25rem; box-shadow: 0 18px 40px -16px rgb(42 36 32 / 0.5); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-7px); } }
+  .hero__sign { position: absolute; right: 1rem; bottom: 2.5rem; max-width: 48%; padding: 0.7rem 0.95rem; border-radius: 0.9rem; background: rgb(23 25 15 / 0.86); color: #fff; font-size: 0.82rem; line-height: 1.45; }
+  .hero__sign b { display: block; font: 700 1.3rem/1.2 var(--font-heading); color: #e7c878; }
+  .hero__facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; }
+  .hero__facts > li { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem; }
+  .hero__facts > li + li { border-left: 1px solid var(--border); }
+  .hero__facts :global(svg) { flex: none; color: var(--gold-text); }
+  small { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
+  li b { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.4; }
+  @media (min-width: 640px) and (max-width: 1023px) { h1 { font-size: 3.4rem; } }
+  @media (max-width: 1023px) { .hero__grid { grid-template-columns: minmax(0, 1fr); } .hero__copy { text-align: center; } .hero__copy .chips, .hero__copy :global(.actions) { justify-content: center; } .lead { margin-inline: auto; } }
+  @media (max-width: 767px) { .hero__facts { grid-template-columns: 1fr; } .hero__facts > li { padding: 0.9rem 1.25rem; } .hero__facts > li + li { border-left: 0; border-top: 1px solid var(--border); } }
+  @media (max-width: 539px) { .hero__copy { text-align: left; } .hero__copy .chips, .hero__copy :global(.actions) { justify-content: flex-start; } .hero__copy :global(.btn) { width: 100%; } .pill { font-size: 0.78rem; } }
+</style>

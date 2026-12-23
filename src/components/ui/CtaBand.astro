@@ -1,0 +1,21 @@
+---
+import Actions from './Actions.astro';
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
+---
+<section class="section--tight">
+  <div class="container">
+    <div class="ctaband reveal">
+      <div class="ctaband__copy"><h2>{title}</h2><p>{text}</p></div>
+      <div class="ctaband__act"><Actions second={false} onDark place="cta-band" /><p>No obligation · You speak with Chef Alan</p></div>
+    </div>
+  </div>
+</section>
+<style>
+  .ctaband { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding: clamp(1.75rem, 4vw, 3rem); border-radius: 1.25rem; background: var(--panel); color: #fff; box-shadow: 0 24px 60px -28px #46502c; }
+  .ctaband__copy { flex: 1 1 24rem; }
+  h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+  .ctaband__copy p { margin-top: 0.7rem; color: #ece5d8; max-width: 38rem; }
+  .ctaband__act p { margin-top: 0.7rem; font-size: 0.82rem; color: #ece5d8; text-align: center; }
+  @media (max-width: 639px) { .ctaband__act, .ctaband__act :global(.btn) { width: 100%; } }
+</style>

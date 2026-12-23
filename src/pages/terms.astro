@@ -1,0 +1,13 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal name="Terms" path="/terms/" title="Website Terms | Chef Alan Cefai" description="Simple terms for this website: how enquiries, menus, prices, allergies and photos work.">
+  <p>These terms cover the use of this website. The terms for your event are agreed with Chef Alan when you book.</p>
+  <h2>Is an enquiry a booking?</h2><p>No. The form, a WhatsApp message or an email is a request. Your date is booked only when you and Chef Alan both confirm it.</p>
+  <h2>Are the dishes always available?</h2><p>No. The menus show dishes he has cooked. Ingredients depend on the season and the place, so your menu may change.</p>
+  <h2>How do prices work?</h2><p>Every event gets its own quote. The quote says what is included. Ask about the deposit, changes and cancellation before you confirm.</p>
+  <h2>What about allergies?</h2><p>Tell Chef Alan about every allergy and dietary need before you book. No kitchen can promise that food has no traces of an allergen. If a guest has a severe allergy, please call first on <a href={`tel:${site.phoneLink}`}>{site.phoneDisplay}</a>.</p>
+  <h2>Who owns the photos and text?</h2><p>They belong to {site.name} or are used with permission. Please ask before you use them.</p>
+  <h2>What about links to other sites?</h2><p>This website links to news sites, Facebook, Instagram and WhatsApp. Those sites have their own terms.</p>
+</Legal>

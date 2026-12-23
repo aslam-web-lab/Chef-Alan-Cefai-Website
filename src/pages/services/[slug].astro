@@ -1,0 +1,98 @@
+---
+/* One template for all service pages. The words are in src/data/services.ts */
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Actions from '../../components/ui/Actions.astro';
+import Photo from '../../components/ui/Photo.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Heading from '../../components/ui/Heading.astro';
+import DishCard from '../../components/ui/DishCard.astro';
+import ServiceCard from '../../components/ui/ServiceCard.astro';
+import Faq from '../../components/ui/Faq.astro';
+import ContactBlock from '../../components/sections/ContactBlock.astro';
+import { services, getService, type Service } from '../../data/services';
+import { dishes } from '../../data/dishes';
+import { reviews } from '../../data/reviews';
+import { site } from '../../data/site';
+export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Service };
+const crumbs: [string, string][] = [['Services', '/services/'], [s.name, `/services/${s.slug}/`]];
+const url = new URL(`/services/${s.slug}/`, Astro.site).href;
+const base = Astro.site!.href;
+const review = reviews.find((r) => r.id === s.review)!;
+const picks = s.dishes.map((d) => dishes.find((x) => x.slug === d)).filter((d) => !!d);
+const related = s.related.map(getService).filter((x) => !!x);
+const schema = [{ '@type': 'Service', '@id': `${url}#service`, name: s.name, serviceType: s.name, description: s.answer, url, provider: { '@id': `${base}#business` }, areaServed: ['West Cork, Ireland', 'Malta'] }];
+---
+<Base title={s.title} description={s.description} crumbs={crumbs} faqs={s.faqs} schema={schema}>
+  <section class="pagehead"><div class="container"><Breadcrumbs items={crumbs} />
+    <div class="split">
+      <div class="stack"><p class="kicker">{s.name}</p><h1>{s.h1[0]} <span class="gradient">{s.h1[1]}</span></h1><p class="answer">{s.answer}</p><Actions query={`?service=${s.slug}`} place="service-hero" note /></div>
+      <div class="art"><Photo name={s.photo} alt={s.photoAlt} ratio="1/1" priority sizes="(min-width: 900px) 560px, 100vw" /><p class="art__badge card"><b>{s.badge[0]}</b>{s.badge[1]}</p></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="for"><h2 class="for__h">Perfect for</h2><div class="chips">{s.perfectFor.map((p) => <span class="chip">{p}</span>)}</div></div>
+    <div class="split split--top worry">
+      <div><Heading kicker="Sounds familiar?" title="What Usually" accent="Gets in the Way" />
+        <ul class="wlist">{s.worries.map(([t, d]) => <li class="reveal"><Icon name="close" size={18} /><div><h3>{t}</h3><p>{d}</p></div></li>)}</ul></div>
+      <Photo name={s.photo2} alt={s.photo2Alt} ratio="4/5" class="reveal" sizes="(min-width: 900px) 560px, 100vw" position="50% 25%" />
+    </div>
+  </div></section>
+
+  <section class="section band"><div class="container">
+    <Heading kicker="My way" title={s.solutionsTitle} center />
+    <div class="grid grid--3">{s.solutions.map(([t, d], i) => <article class="card card--lift reveal"><span class="n">{i + 1}</span><h3>{t}</h3><p class="muted">{d}</p></article>)}</div>
+  </div></section>
+
+  <section class="section"><div class="container inc">
+    <div class="stack story"><h2>{s.storyTitle}</h2>{s.story.map((p) => <p>{p}</p>)}
+      <h3 class="how">How it works</h3>
+      <ol class="grid grid--2">{s.steps.map(([t, d], i) => <li class="card"><b>{i + 1}. {t}</b><span class="muted">{d}</span></li>)}</ol>
+    </div>
+    <aside class="panel side"><h2>What’s Included</h2><ul class="ticks">{s.included.map((p) => <li><Icon name="check" size={18} />{p}</li>)}</ul><p class="muted">The price depends on your menu, guest count and location.</p><Actions second={false} onDark query={`?service=${s.slug}`} place="service-side" /></aside>
+  </div></section>
+
+  <section class="section band"><div class="container">
+    <Heading kicker="On the menu" title="Dishes That" accent="Fit This Well" />
+    <div class="grid grid--3">{picks.map((d) => <DishCard dish={d!} />)}</div>
+  </div></section>
+
+  <section class="section"><div class="container"><figure class="rev reveal"><Icon name="quote" size={44} /><blockquote>{review.text}</blockquote><figcaption><b>{review.name}</b> · {review.detail} · <a class="textlink" href={review.url} target="_blank" rel="noopener">Facebook</a></figcaption></figure></div></section>
+
+  <div class="band"><Faq items={s.faqs} title="Questions About" accent={s.name} /></div>
+
+  <section class="section"><div class="container"><Heading title="You May" accent="Also Like" /><div class="grid grid--2">{related.map((r) => <ServiceCard service={r!} />)}</div></div></section>
+  <ContactBlock service={s.slug} title="Ask About" accent="Your Date" />
+</Base>
+<style>
+  .art { position: relative; }
+  .art > :global(.photo) { border-radius: 1.5rem; box-shadow: 0 30px 70px -34px rgb(42 36 32 / 0.6); }
+  .art__badge { position: absolute; left: -1rem; bottom: 1.75rem; padding: 0.85rem 1.2rem; font-size: 0.86rem; line-height: 1.5; box-shadow: var(--shadow-hover); animation: float 6s ease-in-out infinite; }
+  .art__badge b { display: block; font: 700 1.3rem/1.2 var(--font-heading); }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  .for { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .for__h { font-size: 1.7rem; }
+  .wlist { display: grid; gap: 1.25rem; }
+  .wlist li { display: flex; gap: 0.9rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+  .wlist li:last-child { border: 0; }
+  .wlist :global(svg) { flex: none; margin-top: 0.3rem; color: var(--danger); }
+  .wlist p { color: var(--muted); margin-top: 0.2rem; }
+  .n { font: 700 1.2rem/1 var(--font-heading); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tint-gold); color: var(--gold-text); margin-bottom: 0.9rem; }
+  .card p.muted { margin-top: 0.4rem; font-size: 0.94rem; }
+  .inc { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .story { max-width: 44rem; }
+  .story .how { margin-top: 2.2rem; }
+  .story li { display: grid; gap: 0.2rem; padding: 1.1rem 1.25rem; font-size: 0.93rem; }
+  .side { position: sticky; top: calc(var(--header) + 1.5rem); padding: 2rem; display: grid; gap: 1.2rem; }
+  .side h2 { font-size: 2rem; }
+  .side .ticks :global(svg) { color: #e7c878; }
+  .side .muted { font-size: 0.9rem; }
+  .rev { max-width: 50rem; margin-inline: auto; text-align: center; }
+  .rev > :global(svg) { margin: 0 auto 1rem; color: var(--gold); }
+  blockquote { font: 700 clamp(1.35rem, 2.3vw, 1.75rem)/1.45 var(--font-heading); }
+  figcaption { margin-top: 1.4rem; font-size: 0.93rem; color: var(--muted); }
+  figcaption b { color: var(--foreground); }
+  @media (max-width: 899px) { .inc { grid-template-columns: minmax(0, 1fr); } .side { position: static; } .art__badge { left: 1rem; bottom: 1rem; } .worry > :global(.photo) { max-height: 30rem; } }
+</style>

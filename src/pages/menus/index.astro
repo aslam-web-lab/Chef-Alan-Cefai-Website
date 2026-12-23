@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import DishCard from '../../components/ui/DishCard.astro';
+import Heading from '../../components/ui/Heading.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import Faq from '../../components/ui/Faq.astro';
+import Photo from '../../components/ui/Photo.astro';
+import { dishes, categories } from '../../data/dishes';
+import { menuFaqs } from '../../data/faqs';
+const crumbs: [string, string][] = [['Menus', '/menus/']];
+const steps = [
+  ['Tick what you like', 'Use “Add to my menu” on any dish. Two or three are enough to show me your taste.', 'ricotta-lemon-ravioli', 'Fresh ravioli on baking paper'],
+  ['Tell me about your guests', 'Add the date, the guest count and every dietary need on the booking page.', 'grazing-board', 'Board of cured meats, cheese and crackers'],
+  ['I balance the courses', 'I add a starter, sides or a sweet end and send you a menu with a price.', 'duck-leg', 'Duck leg with cherries and celeriac purée'],
+];
+const url = new URL('/menus/', Astro.site).href;
+const schema = [{ '@type': 'ItemList', '@id': `${url}#dishes`, name: 'Dishes by Chef Alan Cefai', numberOfItems: dishes.length, itemListElement: dishes.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, ...(d.page && { url: `${url}${d.slug}/` }) })) }];
+---
+<Base title="Menus & Dishes by Private Chef Alan Cefai" description="Porchetta, handmade ravioli, short ribs, octopus and Maltese rabbit. Pick the dishes you like and Chef Alan Cefai builds your private menu." crumbs={crumbs} faqs={menuFaqs} schema={schema} pageType="CollectionPage">
+  <section class="pagehead pagehead--center"><div class="container"><Breadcrumbs items={crumbs} /><h1>Menus Built Around <span class="gradient">Your Table</span></h1><p class="lead" style="margin-top:1.2rem">There is no fixed menu. These are dishes I have cooked, and each one can change with the season and your guests. Tick your favourites and send them to me.</p></div></section>
+  <section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)"><div class="container" data-filter data-url>
+    <h2 class="sr-only">Dishes</h2>
+    <div class="filters" role="group" aria-label="Filter dishes">{[{ id: 'all', name: 'All' }, ...categories].map((c) => <button type="button" data-show={c.id} aria-pressed={c.id === 'all' ? 'true' : 'false'}>{c.name}</button>)}</div>
+    <p class="filters__text" data-count-text aria-live="polite">Showing {dishes.length} of {dishes.length} dishes.</p>
+    <div class="grid grid--3">{dishes.map((d) => <div class="cell" data-cat={d.category}><DishCard dish={d} pick /></div>)}</div>
+  </div></section>
+  <section class="section band"><div class="container"><Heading kicker="Your menu" title="How a Menu" accent="Comes Together" center />
+    <ol class="grid grid--3">{steps.map(([t, d, p, a], i) => <li class="reveal step"><Photo name={p} alt={a} ratio="3/2" /><h3>{i + 1}. {t}</h3><p class="muted">{d}</p></li>)}</ol></div></section>
+  <Faq items={menuFaqs} />
+  <CtaBand title="Want Something That Is Not Here?" text="Tell me about a dish you remember or a flavour you love. I will see what I can do with it." />
+  <div class="pickbar" data-pickbar hidden><div class="container"><p aria-live="polite"><b data-pick-count></b></p><div class="actions"><button class="btn btn--outline btn--small" type="button" data-pick-clear>Clear</button><a class="btn btn--light btn--small" href="/book/" data-track="book_click" data-place="menu-picks">Send with my enquiry</a></div></div></div>
+</Base>
+<style>
+  .cell { display: grid; }
+  .step h3 { margin-top: 1.1rem; } .step p { margin-top: 0.35rem; }
+  .pickbar { position: fixed; inset: auto 0 0; z-index: 42; padding: 0.8rem 0 calc(0.8rem + env(safe-area-inset-bottom)); background: #2b3119; color: #fff; box-shadow: 0 -10px 30px -12px rgb(0 0 0 / 0.5); }
+  .pickbar .container { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+  .pickbar .actions { flex-wrap: nowrap; }
+  :global(body:has(.pickbar:not([hidden])) .wa) { transform: translateY(-4.4rem); }
+  :global(body:has(.pickbar:not([hidden])) .mobile-bar) { display: none; }
+  @media (max-width: 539px) { .pickbar .container { flex-direction: column; align-items: stretch; } .pickbar .actions a { flex: 1; } .pickbar p { font-size: 0.9rem; } :global(body:has(.pickbar:not([hidden])) .wa) { transform: translateY(-6.5rem); } }
+</style>

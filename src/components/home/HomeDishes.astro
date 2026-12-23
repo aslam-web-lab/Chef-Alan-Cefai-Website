@@ -1,0 +1,24 @@
+---
+import Heading from '../ui/Heading.astro';
+import DishCard from '../ui/DishCard.astro';
+import { dishes, categories } from '../../data/dishes';
+const list = [...dishes].sort((a, b) => Number(!!b.page) - Number(!!a.page));
+const count = 6;
+---
+<section class="section" id="dishes">
+  <div class="container" data-filter data-limit={count}>
+    <Heading kicker="Menus and dishes" title="Dishes From" accent="Alan’s Kitchen" center><p class="lead">Every photo shows food he has cooked for clients, family and events.</p></Heading>
+    <div class="filters" role="group" aria-label="Filter dishes">{[{ id: 'all', name: 'All' }, ...categories].map((c) => <button type="button" data-show={c.id} aria-pressed={c.id === 'all' ? 'true' : 'false'}>{c.name}</button>)}</div>
+    <p class="filters__text" data-count-text aria-live="polite">Showing {Math.min(count, list.length)} of {list.length} dishes.</p>
+    <div class="grid grid--3">{list.map((d, i) => <div class="cell" data-cat={d.category} hidden={i >= count}><DishCard dish={d} /></div>)}</div>
+    <p class="more"><a class="btn btn--ghost" href="/menus/">See the Menus</a></p>
+  </div>
+</section>
+<style>
+  .cell { display: grid; }
+  @media (max-width: 639px) {
+    .grid { display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1rem; padding: 0.3rem 1rem 1rem; }
+    .cell { flex: 0 0 84%; scroll-snap-align: center; }
+  }
+  .more { margin-top: 2.25rem; text-align: center; }
+</style>

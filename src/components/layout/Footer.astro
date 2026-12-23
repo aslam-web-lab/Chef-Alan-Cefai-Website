@@ -1,0 +1,53 @@
+---
+import Icon from '../ui/Icon.astro';
+import { site, whatsappUrl } from '../../data/site';
+import { services } from '../../data/services';
+import { quickLinks, legalLinks } from '../../data/nav';
+---
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <p class="foot__name">Chef Alan Cefai</p>
+        <p class="foot__tag">{site.tagline}</p>
+        <p>Private dinners, canapés, barbecues and handmade pasta from a Maltese chef. In Malta, and in West Cork from {site.irelandStart}.</p>
+        <div class="foot__social">
+          <a href={site.facebookPage} target="_blank" rel="noopener" aria-label="Earthly Foods on Facebook"><Icon name="facebook" size={20} /></a>
+          <a href={site.instagram} target="_blank" rel="noopener" aria-label="Chef Alan on Instagram"><Icon name="instagram" size={20} /></a>
+          <a href={whatsappUrl()} target="_blank" rel="noopener" aria-label="WhatsApp Chef Alan" data-track="whatsapp_click" data-place="footer"><Icon name="whatsapp" size={20} /></a>
+        </div>
+      </div>
+      <nav aria-label="Services"><h2>Services</h2><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></nav>
+      <nav aria-label="Quick links"><h2>Quick Links</h2><ul>{quickLinks.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></nav>
+      <div><h2>Get in Touch</h2>
+        <ul>
+          <li><a href={`tel:${site.phoneLink}`} data-track="phone_click" data-place="footer"><Icon name="phone" size={18} />{site.phoneDisplay}</a></li>
+          <li><a href={`mailto:${site.email}`} data-track="email_click" data-place="footer"><Icon name="mail" size={18} />{site.email}</a></li>
+          <li><span><Icon name="pin" size={18} />{site.regions.join(' & ')}</span></li>
+        </ul>
+        <a class="btn btn--light btn--small" href="/book/" data-track="book_click" data-place="footer">{site.ctaMain}</a>
+      </div>
+    </div>
+    <div class="foot__end"><p>© {new Date().getFullYear()} {site.name} · {site.foodBrand}</p><ul>{legalLinks.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></div>
+  </div>
+</footer>
+<style>
+  .foot { background: #17190f; color: #cfc9ba; padding-block: clamp(3.5rem, 6vw, 5rem) 1.5rem; font-size: 0.93rem; }
+  .foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.25fr; gap: 2.5rem; }
+  .foot__name { font: 700 2rem/1.1 var(--font-heading); color: #fff; }
+  .foot__tag { color: #e7c878; margin: 0.35rem 0 1rem; font-weight: 600; }
+  h2 { font: 600 1rem/1.4 var(--font-body); letter-spacing: 0; color: #fff; margin-bottom: 0.7rem; }
+  li a, li span { display: inline-flex; align-items: center; gap: 0.6rem; padding-block: 0.4rem; line-height: 1.45; }
+  li :global(svg) { flex: none; color: #e7c878; }
+  a:hover { color: #fff; }
+  li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot__social { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+  .foot__social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #45483a; border-radius: 50%; transition: border-color 0.2s, transform 0.2s; }
+  .foot__social a:hover { border-color: #e7c878; transform: translateY(-2px); }
+  .btn { margin-top: 1rem; }
+  .btn:hover { color: #2b3119; }
+  .foot__end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #34372a; font-size: 0.85rem; }
+  .foot__end ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+  @media (max-width: 1023px) { .foot__grid { grid-template-columns: 1fr 1fr; } .foot { padding-bottom: 6.5rem; } }
+  @media (max-width: 539px) { .foot__grid { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

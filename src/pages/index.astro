@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Numbers from '../components/home/Numbers.astro';
+import HomeDishes from '../components/home/HomeDishes.astro';
+import Included from '../components/home/Included.astro';
+import AboutPreview from '../components/home/AboutPreview.astro';
+import Heading from '../components/ui/Heading.astro';
+import ServiceCard from '../components/ui/ServiceCard.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import Faq from '../components/ui/Faq.astro';
+import Process from '../components/sections/Process.astro';
+import Skills from '../components/sections/Skills.astro';
+import Training from '../components/sections/Training.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import ContactBlock from '../components/sections/ContactBlock.astro';
+import { services } from '../data/services';
+import { homeFaqs } from '../data/faqs';
+/* Move, copy or delete a line below to change the order of the home page. */
+---
+<Base title="Private Chef in West Cork & Malta | Chef Alan Cefai" description="Maltese private chef Alan Cefai cooks dinners at home, yacht menus, BBQs and canapés in Malta, and in West Cork, Ireland from January 2027." faqs={homeFaqs}>
+  <Hero />
+  <Numbers />
+  <section class="section" id="services"><div class="container">
+    <Heading kicker="Services" title="One Private Chef." accent="Many Ways to Eat Well." center><p class="lead">From a dinner for two to a full grazing table. Pick what fits your day, or tell me your idea.</p></Heading>
+    <div class="grid grid--3">{services.map((s) => <ServiceCard service={s} />)}</div>
+  </div></section>
+  <CtaBand title="Not Sure What to Order?" text="Tell me who is coming and what you love to eat. I will suggest a menu that fits." />
+  <div class="band"><HomeDishes /></div>
+  <div class="gap"></div>
+  <Included />
+  <AboutPreview />
+  <Process />
+  <Skills />
+  <Training />
+  <Reviews />
+  <div class="gap"></div>
+  <CtaBand title="Have a Date in Mind?" text="Weekends and holidays fill first. Send me the date now and we can shape the menu later." />
+  <Faq items={homeFaqs} />
+  <ContactBlock />
+</Base>

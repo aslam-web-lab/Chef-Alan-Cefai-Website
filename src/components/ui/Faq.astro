@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import Heading from './Heading.astro';
+interface Props { items: { q: string; a: string }[]; title?: string; accent?: string; kicker?: string }
+const { items, title = 'Questions Before', accent = 'You Book', kicker = 'Good to know' } = Astro.props;
+---
+<section class="section" id="faq">
+  <div class="container faq">
+    <Heading kicker={kicker} title={title} accent={accent} center />
+    <div class="faq__list">
+      {items.map((f) => (
+        <details class="faq__item reveal">
+          <summary><h3>{f.q}</h3><span class="faq__plus"><Icon name="plus" size={18} /></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq { max-width: 52rem; }
+  .faq__list { display: grid; gap: 0.8rem; }
+  .faq__item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s; }
+  .faq__item:hover { border-color: var(--gold); }
+  .faq__item[open] { border-color: var(--gold); background: color-mix(in srgb, var(--primary) 5%, var(--card)); box-shadow: var(--shadow); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem 1.25rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font: 600 1rem/1.45 var(--font-body); letter-spacing: 0; }
+  .faq__plus { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--tint-gold); color: var(--gold-text); transition: transform 0.3s var(--ease); }
+  [open] .faq__plus { transform: rotate(45deg); }
+  .faq__item p { padding: 0 1.25rem 1.25rem; color: var(--muted); }
+  [open] p { animation: open 0.35s var(--ease); }
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+</style>

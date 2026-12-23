@@ -1,0 +1,27 @@
+---
+import Icon from '../ui/Icon.astro';
+import Heading from '../ui/Heading.astro';
+import EnquiryForm from './EnquiryForm.astro';
+import { site, whatsappUrl } from '../../data/site';
+interface Props { title?: string; accent?: string; service?: string; text?: string }
+const { title = 'Let’s Plan', accent = 'Your Dinner', service, text = 'Tell me the date, the place and who is coming. I will answer with menu ideas and a price.' } = Astro.props;
+---
+<section class="section band" id="contact">
+  <div class="container split split--top">
+    <div>
+      <Heading kicker="Get in touch" title={title} accent={accent}><p class="lead">{text}</p></Heading>
+      <div class="ways">
+        <a class="card card--lift reveal" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="contact-block"><span class="icon"><Icon name="whatsapp" /></span><span><small>WhatsApp</small><b>{site.phoneDisplay}</b></span></a>
+        <a class="card card--lift reveal" href={`tel:${site.phoneLink}`} data-track="phone_click" data-place="contact-block"><span class="icon"><Icon name="phone" /></span><span><small>Call</small><b>{site.phoneDisplay}</b></span></a>
+        <a class="card card--lift reveal" href={`mailto:${site.email}`} data-track="email_click" data-place="contact-block"><span class="icon"><Icon name="mail" /></span><span><small>Email</small><b>{site.email}</b></span></a>
+      </div>
+    </div>
+    <EnquiryForm service={service} />
+  </div>
+</section>
+<style>
+  .ways { display: grid; gap: 0.8rem; }
+  .ways a { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; }
+  small { display: block; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
+  b { font-weight: 600; overflow-wrap: anywhere; line-height: 1.4; }
+</style>

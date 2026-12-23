@@ -1,0 +1,38 @@
+/* GALLERY. Put a photo in src/assets/photos and add one line here.
+   size: 'tall' | 'wide' | '' */
+export const gallery = [
+  { photo: 'tortellini', alt: 'Rows of small handmade filled pasta', cat: 'pasta', size: 'tall' },
+  { photo: 'baked-camembert', alt: 'Baked camembert with grilled courgette, rocket and balsamic', cat: 'starters', size: '' },
+  { photo: 'porchetta', alt: 'Porchetta cut in half to show the filling', cat: 'slow', size: 'wide' },
+  { photo: 'octopus', alt: 'Charred octopus with peas and dill', cat: 'starters', size: '' },
+  { photo: 'duck-leg', alt: 'Duck leg with cherries and celeriac purée', cat: 'slow', size: '' },
+  { photo: 'grazing-table', alt: 'Grazing table with rolls, breads and olives', cat: 'starters', size: 'tall' },
+  { photo: 'bbq-prawns', alt: 'Large prawns grilling over flames', cat: 'fire', size: '' },
+  { photo: 'ricotta-lemon-ravioli', alt: 'Round ravioli dusted with flour', cat: 'pasta', size: '' },
+  { photo: 'finger-food', alt: 'Trays of canapés and warm sausage rolls', cat: 'starters', size: 'wide' },
+  { photo: 'rabbit-broad-beans', alt: 'Maltese rabbit with broad beans', cat: 'maltese', size: '' },
+  { photo: 'pork-wellington', alt: 'Wellingtons with a pastry lattice', cat: 'slow', size: '' },
+  { photo: 'roast-pork', alt: 'Sliced roast pork with golden edges', cat: 'slow', size: 'tall' },
+  { photo: 'pistachio-cannoli', alt: 'Cannoli dipped in chopped pistachio', cat: 'maltese', size: '' },
+  { photo: 'bbq-steak-sausage', alt: 'Thick steak and coiled sausage on the grill', cat: 'fire', size: 'tall' },
+  { photo: 'ravioli-tomato', alt: 'Ravioli in tomato sauce with basil', cat: 'pasta', size: '' },
+  { photo: 'maltese-platter', alt: 'Maltese platter with cheeselets, dips and bread', cat: 'maltese', size: '' },
+  { photo: 'yacht-table', alt: 'Table laid on the deck of a yacht', cat: 'places', size: 'wide' },
+  { photo: 'olive-tartlets', alt: 'Olive tartlet with avocado mousse and dill', cat: 'starters', size: '' },
+  { photo: 'pasta-dough', alt: 'Pasta dough being rolled on a wooden table', cat: 'pasta', size: 'tall' },
+  { photo: 'focaccia', alt: 'Golden focaccia straight from the oven', cat: 'maltese', size: '' },
+  { photo: 'salmon-wraps', alt: 'Smoked salmon bites and filled wraps', cat: 'starters', size: 'tall' },
+  { photo: 'koftas', alt: 'Skewers and sausages cooked over charcoal in a barrel grill', cat: 'fire', size: '' },
+  { photo: 'green-ravioli', alt: 'Green spinach pasta parcels on a white plate', cat: 'pasta', size: '' },
+  { photo: 'wood-oven-chicken', alt: 'Bowls of wood-oven chicken with vegetables, made for a film crew', cat: 'slow', size: '' },
+  { photo: 'sea-view', alt: 'Open sea from the deck of a yacht', cat: 'places', size: 'wide' },
+  { photo: 'apple-pie', alt: 'Whole golden apple pie', cat: 'maltese', size: '' },
+  { photo: 'chilli-crisp-pitta', alt: 'Toasted pitta with honey chilli crisp and coriander', cat: 'starters', size: '' },
+  { photo: 'tomato-pan', alt: 'Cherry tomatoes cooking in olive oil and garlic', cat: 'pasta', size: '' },
+  { photo: 'steaks', alt: 'Steaks searing on a hot grill', cat: 'fire', size: '' },
+  { photo: 'mini-rolls', alt: 'Small filled rolls and sandwiches', cat: 'starters', size: '' },
+];
+export const galleryFilters = [
+  { id: 'all', name: 'All' }, { id: 'slow', name: 'Slow-Cooked & Roasts' }, { id: 'pasta', name: 'Pasta' },
+  { id: 'starters', name: 'Starters & Canapés' }, { id: 'fire', name: 'Live Fire' }, { id: 'maltese', name: 'Maltese & Baking' }, { id: 'places', name: 'On Location' },
+];
