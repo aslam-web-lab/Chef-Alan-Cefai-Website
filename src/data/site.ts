@@ -44,6 +44,14 @@ export const stats = [
 ];
 export const statsNote = 'Facebook figures from December 2026.';
 
+/* Small trust row under the hero buttons. Short labels on purpose.
+   Values come from the stats above so the numbers always match. */
+export const trustRow = [
+  { value: stats[0].value, label: 'Years of cooking' },
+  { value: stats[1].value, label: 'Recommend him' },
+  { value: stats[3].value, label: 'FB followers' },
+];
+
 export const training = [
   { icon: 'cap', title: 'ITS Malta', text: 'Culinary studies at the Institute of Tourism Studies.' },
   { icon: 'whisk', title: 'Ashburton Chefs Academy', text: 'Graduate of the chef school in Devon, England.' },
