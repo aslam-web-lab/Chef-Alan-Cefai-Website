@@ -1,0 +1,16 @@
+---
+/* Small trust card with the three main numbers, like a badge row.
+   Used under the hero photo on the home page and on the About page. */
+import { trustRow } from '../../data/site';
+---
+<ul class="trust card" aria-label="Why book Chef Alan">
+  {trustRow.map((t) => <li><b>{t.value}</b><small>{t.label}</small></li>)}
+</ul>
+<style>
+  .trust { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; overflow: hidden; }
+  .trust li { padding: 0.8rem 0.5rem 0.75rem; text-align: center; }
+  .trust li + li { border-left: 1px solid var(--border); }
+  .trust b { display: block; font: 700 1.45rem/1.1 var(--font-heading); color: var(--gold-text); font-variant-numeric: lining-nums; }
+  .trust small { display: block; margin-top: 0.2rem; font-size: 0.73rem; line-height: 1.3; color: var(--muted); }
+  @media (max-width: 359px) { .trust small { font-size: 0.66rem; } }
+</style>
