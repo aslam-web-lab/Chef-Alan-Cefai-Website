@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Photo from '../../components/ui/Photo.astro';
+import Icon from '../../components/ui/Icon.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+const crumbs: [string, string][] = [['Journal', '/journal/']];
+const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Private Dining Journal | Chef Alan Cefai" description="Practical advice from private chef Alan Cefai on hiring a chef, planning a holiday dinner and choosing Maltese dishes for your table." crumbs={crumbs} pageType="CollectionPage">
+  <section class="pagehead pagehead--center"><div class="container"><Breadcrumbs items={crumbs} /><h1>Notes From <span class="gradient">the Kitchen</span></h1><p class="lead" style="margin-top:1.2rem">Short, useful reads about private dinners, holiday cooking and the food of Malta.</p></div></section>
+  <section class="section"><div class="container grid grid--3">{posts.map((p, i) => <article class="post card card--lift reveal"><Photo name={p.data.photo} alt={p.data.photoAlt} ratio="3/2" priority={i < 3} /><div><span class="chip">{p.data.topic}</span><h2><a href={`/journal/${p.id}/`}>{p.data.title}</a></h2><p class="muted">{p.data.description}</p><span class="link" aria-hidden="true">Read <Icon name="arrow" size={18} /></span></div></article>)}</div></section>
+  <CtaBand title="Rather Ask Me Directly?" text="Send your question with the date and place. I am happy to help you plan." />
+</Base>
+<style>
+  .post { position: relative; padding: 0; overflow: hidden; } .post :global(.photo) { border-radius: 0; } .post > div:last-child { padding: 1.4rem; }
+  h2 { font-size: 1.65rem; margin: 0.9rem 0 0.6rem; } h2 a::after { content: ''; position: absolute; inset: 0; } p { font-size: 0.94rem; } .link { margin-top: 0.6rem; }
+</style>

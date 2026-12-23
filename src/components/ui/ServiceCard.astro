@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '../../data/services';
+interface Props { service: Service }
+const { service: s } = Astro.props;
+---
+<article class="svc card card--lift reveal">
+  <div class="svc__head"><span class="icon"><Icon name={s.icon} /></span><span class="svc__name">{s.name}</span></div>
+  <h3><a href={`/services/${s.slug}/`}>{s.cardTitle}</a></h3>
+  <p>{s.short}</p>
+  <ul class="ticks">{s.points.map((p) => <li><Icon name="check" size={17} />{p}</li>)}</ul>
+  <span class="link" aria-hidden="true">Learn more <Icon name="arrow" size={18} /></span>
+</article>
+<style>
+  .svc { position: relative; display: flex; flex-direction: column; }
+  .svc__head { display: flex; align-items: center; gap: 0.75rem; }
+  .svc__name { color: var(--gold-text); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.35; }
+  h3 { margin-top: 1.1rem; font-size: 1.65rem; line-height: 1.15; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+  h3 a:focus-visible { outline: none; }
+  .svc:has(a:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+  p { margin: 0.8rem 0 1.1rem; font-size: 0.95rem; color: var(--muted); }
+  .link { margin-top: auto; padding-top: 1rem; }
+</style>

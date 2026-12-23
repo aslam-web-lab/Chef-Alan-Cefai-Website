@@ -1,0 +1,17 @@
+---
+import Legal from '../layouts/Legal.astro';
+const gtm = import.meta.env.PUBLIC_GTM_ID;
+---
+<Legal name="Cookies" path="/cookies/" title="Cookies | Chef Alan Cefai" description="What this website stores in your browser, why it is stored and how you can remove it.">
+  <p>{gtm ? 'This website uses measurement cookies only after you accept them.' : 'This website does not use advertising or tracking cookies.'} It saves a few small notes in your browser so that the pages work as you expect.</p>
+  <table><thead><tr><th>Name</th><th>What it does</th><th>How long</th></tr></thead><tbody>
+    <tr><td>theme</td><td>Remembers light or dark mode</td><td>Until you clear it</td></tr>
+    <tr><td>menu-picks</td><td>Remembers the dishes you ticked</td><td>Until you close the tab</td></tr>
+    <tr><td>wa</td><td>Remembers that you closed the WhatsApp message</td><td>Until you close the tab</td></tr>
+    {gtm && <tr><td>cookies</td><td>Remembers your cookie choice</td><td>Until you clear it</td></tr>}
+    {gtm && <tr><td>Google cookies</td><td>Count visits, only after you accept</td><td>Set by Google</td></tr>}
+  </tbody></table>
+  <h2>How do I remove them?</h2>
+  <p>Open your browser settings and clear the data for this website. {gtm ? 'You can also change your choice here.' : ''}</p>
+  {gtm && <p><button class="btn btn--ghost" type="button" data-cookie-reset>Change my cookie choice</button></p>}
+</Legal>

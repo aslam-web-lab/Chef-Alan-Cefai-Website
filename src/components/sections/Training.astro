@@ -1,0 +1,25 @@
+---
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import { training, press } from '../../data/site';
+---
+<section class="section" id="training">
+  <div class="container">
+    <Heading kicker="Training and press" title="Trained in Malta and England." accent="Seen on Screen and in Print." center />
+    <div class="grid grid--3">{training.map((t) => <article class="card reveal train"><span class="icon"><Icon name={t.icon} /></span><h3>{t.title}</h3><p>{t.text}</p></article>)}</div>
+    <ul class="press">{press.map((p) => <li class="reveal"><a href={p.url} target="_blank" rel="noopener"><span class="press__name">{p.outlet}<small>{p.year}</small></span><span class="press__text">{p.text}</span><Icon name="external" size={18} /></a></li>)}</ul>
+  </div>
+</section>
+<style>
+  .train { text-align: center; }
+  .train .icon { margin: 0 auto 0.9rem; }
+  .train p { margin-top: 0.4rem; color: var(--muted); font-size: 0.94rem; }
+  .press { margin-top: 2rem; border-top: 1px solid var(--border); }
+  .press a { display: grid; grid-template-columns: 16rem 1fr auto; gap: 0.3rem 1.5rem; align-items: center; padding: 1.05rem 0.75rem; border-bottom: 1px solid var(--border); transition: background-color 0.2s; }
+  .press a:hover { background: var(--tint-gold); }
+  .press__name { font: 700 1.35rem/1.2 var(--font-heading); }
+  .press__name small { margin-left: 0.6rem; font: 600 0.82rem var(--font-body); color: var(--gold-text); }
+  .press__text { color: var(--muted); font-size: 0.94rem; line-height: 1.55; }
+  .press :global(svg) { color: var(--gold-text); }
+  @media (max-width: 767px) { .press a { grid-template-columns: 1fr auto; } .press__text { grid-column: 1; } .press :global(svg) { grid-area: 1 / 2; } }
+</style>

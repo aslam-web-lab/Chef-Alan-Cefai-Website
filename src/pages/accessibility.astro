@@ -1,0 +1,11 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal name="Accessibility" path="/accessibility/" title="Accessibility | Chef Alan Cefai" description="How this website is built to work for everyone, and how to tell us when something does not.">
+  <p>Everyone should be able to read a menu and book a chef. This website is built with the WCAG 2.2 AA guidelines in mind.</p>
+  <h2>What has been done?</h2>
+  <ul><li>You can use every page with a keyboard.</li><li>Text and buttons have strong contrast in light and dark mode.</li><li>Photos have descriptions.</li><li>Forms have labels and clear error messages.</li><li>Animations stop if your device asks for less motion.</li></ul>
+  <h2>What if something does not work?</h2>
+  <p>Call or message <a href={`tel:${site.phoneLink}`}>{site.phoneDisplay}</a>, or write to <a href={`mailto:${site.email}`}>{site.email}</a>. You can book in the same way, without using the website.</p>
+</Legal>

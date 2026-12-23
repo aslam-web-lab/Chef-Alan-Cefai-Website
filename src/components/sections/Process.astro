@@ -1,0 +1,29 @@
+---
+import Heading from '../ui/Heading.astro';
+import Actions from '../ui/Actions.astro';
+import { process } from '../../data/services';
+---
+<section class="section" id="process">
+  <div class="container proc">
+    <div class="proc__side"><Heading kicker="How it works" title="From First Message" accent="to Last Plate"><p class="lead">Five steps, and only the first one is yours.</p></Heading><div class="proc__cta"><Actions second={false} place="process" /></div></div>
+    <ol class="line"><span class="line__track" aria-hidden="true"></span><span class="line__fill" data-line aria-hidden="true"></span>
+      {process.map((p, i) => <li class="reveal" data-step><span class="num">{i + 1}</span><div class="card"><div class="top"><h3>{p.title}</h3><span class="tag">{p.tag}</span></div><p>{p.text}</p></div></li>)}
+    </ol>
+  </div>
+</section>
+<style>
+  .proc { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .proc__side { position: sticky; top: calc(var(--header) + 3rem); }
+  .proc__side :global(.heading) { margin-bottom: 1.5rem; }
+  .line { position: relative; display: grid; gap: 1.1rem; }
+  .line__track, .line__fill { position: absolute; left: 1.45rem; top: 1.5rem; bottom: 1.5rem; width: 2px; background: var(--border); }
+  .line__fill { background: linear-gradient(var(--primary), var(--gold)); transform-origin: top; }
+  li { position: relative; display: grid; grid-template-columns: 3rem 1fr; gap: 1.1rem; align-items: start; }
+  .num { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--card); border: 2px solid var(--border); font: 700 1.35rem/1 var(--font-heading); transition: background-color 0.4s, color 0.4s, border-color 0.4s; }
+  li:global(.is-on) .num { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; }
+  .tag { padding: 0.2rem 0.75rem; border-radius: 99px; background: var(--tint-gold); color: var(--gold-text); font-size: 0.8rem; font-weight: 600; }
+  .card p { margin-top: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+  .card { padding: 1.3rem 1.5rem; }
+  @media (max-width: 899px) { .proc { grid-template-columns: minmax(0, 1fr); } .proc__side { position: static; } .proc__cta { display: none; } }
+</style>

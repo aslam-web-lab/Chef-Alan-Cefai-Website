@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Actions from '../../components/ui/Actions.astro';
+import Photo from '../../components/ui/Photo.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Heading from '../../components/ui/Heading.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import Faq from '../../components/ui/Faq.astro';
+import Process from '../../components/sections/Process.astro';
+import { services } from '../../data/services';
+import { faqs } from '../../data/faqs';
+const crumbs: [string, string][] = [['Services', '/services/']];
+const list = [faqs.included, faqs.order, faqs.kitchen, faqs.price];
+const rows = [
+  ['Menu', 'Planned around your guests', 'Chosen from a fixed menu'],
+  ['Place', 'Your home, villa or boat', 'The restaurant’s dining room'],
+  ['Time', 'You decide when courses are served', 'Depends on your booking slot'],
+  ['Children', 'Close to their own beds and toys', 'Need to sit through the meal'],
+  ['Best when', 'You want privacy and a personal menu', 'You want a night out in town'],
+];
+---
+<Base title="Private Chef & Catering Services | Chef Alan Cefai" description="Private dinners, yacht and villa menus, canapés, BBQs, handmade pasta and Maltese food. See what each service includes in West Cork and Malta." crumbs={crumbs} faqs={list} pageType="CollectionPage">
+  <section class="pagehead pagehead--center"><div class="container"><Breadcrumbs items={crumbs} />
+    <h1>Private Chef and Catering Services for <span class="gradient">Real Occasions</span></h1>
+    <p class="lead" style="margin-top:1.2rem">Chef Alan offers six services: private dinners at home, yacht and villa cooking, canapés and grazing tables, barbecues, food to order and Maltese dinners.</p>
+    <div class="jump">{services.map((s) => <a class="chip" href={`#${s.slug}`}><Icon name={s.icon} size={18} />{s.name}</a>)}</div>
+  </div></section>
+  <div class="container list">
+    {services.map((s, i) => (
+      <section class:list={['row', i % 2 && 'row--flip']} id={s.slug}>
+        <a href={`/services/${s.slug}/`} class="row__photo reveal" tabindex="-1" aria-hidden="true"><Photo name={s.photo} alt="" ratio="4/3" sizes="(min-width: 900px) 560px, 100vw" /></a>
+        <div class="stack reveal"><p class="kicker">{s.name}</p><h2>{s.cardTitle}</h2><p class="muted">{s.short}</p>
+          <p class="best"><b>Best for:</b> {s.bestFor}</p>
+          <ul class="ticks">{s.points.map((p) => <li><Icon name="check" size={17} />{p}</li>)}</ul>
+          <a class="btn btn--ghost" href={`/services/${s.slug}/`}>See {s.name} <Icon name="arrow" size={18} /></a></div>
+      </section>
+    ))}
+  </div>
+  <div class="band"><Process /></div>
+  <section class="section"><div class="container narrow">
+    <Heading kicker="Compare" title="Private Chef at Home" accent="or Eating Out?" center><p class="lead">Both are good evenings. This table helps you choose.</p></Heading>
+    <div class="card tablebox reveal"><table><thead><tr><th scope="col"><span class="sr-only">Topic</span></th><th scope="col">Private chef</th><th scope="col">Restaurant</th></tr></thead><tbody>{rows.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table></div>
+  </div></section>
+  <CtaBand title="Still Choosing?" text="Send me the date and the number of guests. I will tell you which service fits best." />
+  <div class="band"><Faq items={list} /></div>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.8rem; }
+  .jump a { gap: 0.5rem; min-height: 44px; transition: border-color 0.2s; }
+  .jump a:hover { border-color: var(--gold); }
+  .jump :global(svg) { color: var(--gold-text); }
+  .list { display: grid; gap: clamp(3.5rem, 7vw, 6rem); padding-block: var(--section); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
+  .row--flip .row__photo { order: 2; }
+  .row h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+  .row :global(.photo img) { transition: transform 0.5s var(--ease); }
+  .row__photo:hover :global(img) { transform: scale(1.04); }
+  .best { font-size: 0.95rem; }
+  .narrow { max-width: 58rem; }
+  .tablebox { padding: 0.5rem 1.5rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 1rem 0.75rem; text-align: left; vertical-align: top; font-size: 0.95rem; line-height: 1.5; }
+  tr + tr > *, tbody tr > * { border-top: 1px solid var(--border); }
+  thead th { font: 700 1.4rem/1.2 var(--font-heading); }
+  tbody th { font-weight: 600; color: var(--gold-text); }
+  td:last-child { color: var(--muted); }
+  @media (max-width: 899px) { .row { grid-template-columns: minmax(0, 1fr); } .row--flip .row__photo { order: 0; } }
+  @media (max-width: 539px) { .tablebox { padding: 0.25rem 0.6rem; } th, td { padding: 0.8rem 0.4rem; font-size: 0.88rem; } thead th { font-size: 1.2rem; } }
+</style>

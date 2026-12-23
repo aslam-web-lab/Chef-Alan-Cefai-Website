@@ -1,0 +1,84 @@
+---
+/* Wraps every page: SEO tags, structured data, header, footer and scripts. */
+import '@fontsource/cormorant-garamond/latin-700.css';
+import '@fontsource/cormorant-garamond/latin-ext-700.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-ext-400.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-ext-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import headingFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2?url';
+import bodyFont from '@fontsource/montserrat/files/montserrat-latin-400-normal.woff2?url';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Floating from '../components/layout/Floating.astro';
+import Consent from '../components/layout/Consent.astro';
+import { baseGraph, crumbSchema, faqSchema } from '../data/schema';
+import { site } from '../data/site';
+
+interface Props {
+  title: string; description: string; image?: string; type?: string; noindex?: boolean;
+  crumbs?: [string, string][]; faqs?: { q: string; a: string }[]; schema?: object[]; pageType?: string;
+}
+const { title, description, image = '/og.jpg', type = 'website', noindex = false, crumbs, faqs, schema = [], pageType = 'WebPage' } = Astro.props;
+const base = Astro.site!;
+const hasDomain = !base.hostname.endsWith('.example');
+const url = new URL(Astro.url.pathname, base).href;
+const img = new URL(image, base).href;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...baseGraph(base.href),
+    { '@type': pageType, '@id': `${url}#page`, url, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${base.href}#website` }, about: { '@id': `${base.href}#business` } },
+    ...(crumbs ? [crumbSchema(crumbs, url, base.href)] : []),
+    ...(faqs ? [faqSchema(faqs, url)] : []),
+    ...schema,
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hasDomain && !noindex && <link rel="canonical" href={url} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={img} />
+    <meta property="og:locale" content="en_IE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f8f1eb" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');
+    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <Floating />
+    <Consent />
+    <script>import '../scripts/main';</script>
+  </body>
+</html>
+<style>
+  main { padding-top: var(--header); outline: none; }
+  .progress { position: fixed; inset: 0 0 auto; z-index: 60; height: 4px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #46502c, #ddb95f 55%, #c4512d); }
+</style>

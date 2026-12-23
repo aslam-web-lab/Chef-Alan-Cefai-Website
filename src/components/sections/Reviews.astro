@@ -1,0 +1,39 @@
+---
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import { reviews } from '../../data/reviews';
+import { site } from '../../data/site';
+---
+<section class="section band" id="reviews">
+  <div class="container" data-slider>
+    <div class="top"><Heading kicker="Guest reviews" title="What Guests Say" accent="About Chef Alan" />
+      <div class="ctrl" data-slider-nav hidden><button type="button" aria-label="Previous review" data-prev><Icon name="back" size={20} /></button><button type="button" aria-label="Next review" data-next><Icon name="arrow" size={20} /></button></div>
+    </div>
+    <ul class="track" data-track-list tabindex="0" aria-label="Guest reviews">
+      {reviews.map((r) => (
+        <li><figure class="card"><Icon name="quote" size={34} /><blockquote>{r.text}</blockquote><figcaption><b>{r.name}</b><span>{r.detail}</span><a class="badge" href={r.url} target="_blank" rel="noopener"><Icon name={r.id === 'bbq' ? 'facebook' : 'thumb'} size={16} />{r.id === 'bbq' ? 'Shared on Facebook' : 'Recommends on Facebook'}</a></figcaption></figure></li>
+      ))}
+    </ul>
+    <p class="all"><a class="link" href={site.facebookPage} target="_blank" rel="noopener">Read all reviews on Facebook <Icon name="external" size={17} /></a></p>
+  </div>
+</section>
+<style>
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; }
+  .top :global(.heading) { margin: 0; }
+  .ctrl { display: flex; gap: 0.5rem; }
+  .ctrl button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 50%; background: var(--card); transition: border-color 0.2s; }
+  .ctrl button:hover { border-color: var(--gold); }
+  .track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0.5rem 0.25rem 1.25rem; margin-inline: -0.25rem; }
+  .track::-webkit-scrollbar { display: none; }
+  .track li { flex: 0 0 calc((100% - 2.5rem) / 3); scroll-snap-align: start; display: flex; }
+  figure { display: flex; flex-direction: column; width: 100%; }
+  figure > :global(svg) { color: var(--gold); }
+  blockquote { margin: 0.9rem 0 1.4rem; font-size: 0.96rem; }
+  figcaption { display: grid; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.88rem; line-height: 1.5; }
+  figcaption b { font: 700 1.3rem/1.25 var(--font-heading); }
+  figcaption span { color: var(--muted); }
+  .badge { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 36px; margin-top: 0.35rem; color: var(--success); font-weight: 600; font-size: 0.84rem; }
+  .badge:hover { text-decoration: underline; }
+  @media (max-width: 1023px) { .track li { flex-basis: calc((100% - 1.25rem) / 2); } }
+  @media (max-width: 699px) { .track li { flex-basis: 90%; } .ctrl { display: none; } }
+</style>

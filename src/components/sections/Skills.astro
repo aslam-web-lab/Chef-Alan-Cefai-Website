@@ -1,0 +1,18 @@
+---
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import { skills } from '../../data/services';
+---
+<section class="section band">
+  <div class="container">
+    <Heading kicker="Skills" title="What I Can Bring" accent="to Your Table" center />
+    <ul class="grid grid--3 skills">{skills.map((s) => <li class="card card--lift reveal"><span class="icon"><Icon name={s.icon} /></span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ul>
+  </div>
+</section>
+<style>
+  .skills { gap: 1rem; }
+  li { display: flex; gap: 1rem; padding: 1.25rem; }
+  h3 { font-size: 1.4rem; }
+  p { margin-top: 0.3rem; color: var(--muted); font-size: 0.91rem; line-height: 1.6; }
+  @media (max-width: 639px) { .skills { grid-template-columns: 1fr 1fr; gap: 0.7rem; } li { flex-direction: column; gap: 0.7rem; padding: 1rem; } li:last-child:nth-child(odd) { grid-column: 1 / -1; } h3 { font-size: 1.25rem; } p { font-size: 0.84rem; } }
+</style>

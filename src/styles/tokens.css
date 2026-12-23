@@ -1,0 +1,59 @@
+/* COLOURS, FONTS AND SPACING. Change the look of the whole site here. */
+:root {
+  --background: #f8f1eb;
+  --card: #ffffff;
+  --secondary: #efe5da;
+  --border: #ddcfbf;
+  --foreground: #2a2420;
+  --muted: #665a50;
+  --primary: #46502c;
+  --primary-hover: #363e21;
+  --on-primary: #ffffff;
+  --gold: #a67c1f;
+  --gold-text: #80601a;
+  --tint: rgb(70 80 44 / 0.08);
+  --tint-gold: rgb(166 124 31 / 0.13);
+  --success: #456b32;
+  --danger: #a93226;
+  --gradient-text: linear-gradient(120deg, #46502c 10%, #a67c1f 95%);
+  --panel: radial-gradient(90% 130% at 100% 0, rgb(231 200 120 / 0.2), transparent 55%), linear-gradient(135deg, #2b3119, #46502c 55%, #5a4a1e);
+  --shadow: 0 4px 20px -2px rgb(42 36 32 / 0.07), 0 2px 6px -1px rgb(42 36 32 / 0.05);
+  --shadow-hover: 0 16px 36px -8px rgb(42 36 32 / 0.18), 0 4px 12px -2px rgb(42 36 32 / 0.07);
+
+  --font-heading: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
+  --font-body: 'Montserrat', 'Montserrat Fallback', system-ui, sans-serif;
+
+  --container: 76rem;
+  --radius: 0.75rem;
+  --radius-lg: 1.15rem;
+  --section: clamp(4.5rem, 9vw, 7rem);
+  --header: 73px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #15120e;
+  --card: #231d17;
+  --secondary: #2b241d;
+  --border: #40362b;
+  --foreground: #f6eee4;
+  --muted: #bbae9f;
+  --primary: #ddb95f;
+  --primary-hover: #e9cb7c;
+  --on-primary: #1c1710;
+  --gold: #ddb95f;
+  --gold-text: #ddb95f;
+  --tint: rgb(221 185 95 / 0.09);
+  --tint-gold: rgb(221 185 95 / 0.14);
+  --success: #a9b77a;
+  --danger: #f0897c;
+  --gradient-text: linear-gradient(120deg, #ddb95f 10%, #a9b77a 95%);
+  --shadow: 0 4px 20px -2px rgb(0 0 0 / 0.3);
+  --shadow-hover: 0 16px 36px -8px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+
+/* Fallback fonts sized to match, so the text does not jump while loading */
+@font-face { font-family: 'Cormorant Fallback'; src: local('Georgia'); size-adjust: 86%; ascent-override: 106%; descent-override: 33%; }
+@font-face { font-family: 'Montserrat Fallback'; src: local('Arial'); size-adjust: 113%; ascent-override: 86%; descent-override: 22%; }

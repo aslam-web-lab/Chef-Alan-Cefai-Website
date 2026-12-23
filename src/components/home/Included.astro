@@ -1,0 +1,17 @@
+---
+import Actions from '../ui/Actions.astro';
+const points = [
+  ['Full private chef experience', 'From the first plan to the last plate.'],
+  ['Fresh, quality ingredients', 'Chosen for your menu and the season.'],
+  ['A menu planned by Chef Alan', 'Built around your guests and your taste.'],
+  ['Every course plated and served', 'In the comfort of your own home.'],
+];
+---
+<section class="section--tight"><div class="container"><div class="panel split reveal">
+  <div class="stack"><p class="kicker">Private chef at home</p><h2>What’s Included When I Cook <span class="gradient">at Your Home</span></h2><p class="muted">You choose the evening. I look after the menu, the ingredients and the cooking, so your job is to open the door and sit down.</p><Actions onDark place="included" /></div>
+  <div class="glassgrid">{points.map(([t, d]) => <div class="glass"><h3>{t}</h3><p>{d}</p></div>)}</div>
+</div></div></section>
+<style>
+  .glassgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  @media (max-width: 539px) { .glassgrid { grid-template-columns: 1fr; } }
+</style>

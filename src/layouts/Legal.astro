@@ -1,0 +1,11 @@
+---
+import Base from './Base.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+interface Props { title: string; description: string; name: string; path: string }
+const { title, description, name, path } = Astro.props;
+const crumbs: [string, string][] = [[name, path]];
+---
+<Base title={title} description={description} crumbs={crumbs}>
+  <section class="pagehead"><div class="container"><Breadcrumbs items={crumbs} /><h1>{name}</h1><p class="note" style="margin-top:.8rem">Last updated: 23 December 2026</p></div></section>
+  <section class="section"><div class="container"><div class="prose"><slot /></div></div></section>
+</Base>
