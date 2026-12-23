@@ -23,7 +23,7 @@ const all: Service[] = [
     points: ['Menu planned around your guests', 'Every course plated and served', 'Each dish explained at the table'],
     answer: 'Chef Alan comes to your home, cooks a menu you have agreed together and serves each course at your table. It suits dinners for couples, families and groups of friends. You can book him in Malta now, and in West Cork from January 2027.',
     bestFor: 'Dinner parties, date nights and family meals',
-    photo: 'baked-camembert', photoAlt: 'Plated starter of baked camembert and grilled courgette', photo2: 'chef-alan', photo2Alt: 'Chef Alan Cefai plating food in a kitchen, black and white photo',
+    photo: 'baked-camembert', photoAlt: 'Plated starter of baked camembert and grilled courgette', photo2: 'chef-alan', photo2Alt: 'Chef Alan Cefai in a white chef jacket at a kitchen counter',
     badge: ['Cooked in your kitchen', 'Plated and served by Chef Alan'],
     perfectFor: ['Dinner parties', 'Date nights', 'Birthdays', 'Anniversaries', 'Family reunions', 'Business dinners'],
     worries: [

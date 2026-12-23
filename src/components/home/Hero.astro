@@ -3,6 +3,7 @@ import Actions from '../ui/Actions.astro';
 import Photo from '../ui/Photo.astro';
 import Icon from '../ui/Icon.astro';
 import { site } from '../../data/site';
+import { trustRow } from '../../data/site';
 const words = ['Savour.', 'Share.', 'Remember.']; // the typing words
 ---
 <section class="hero">
@@ -14,10 +15,13 @@ const words = ['Savour.', 'Share.', 'Remember.']; // the typing words
       </h1>
       <p class="lead">I plan the menu with you, bring the ingredients, then cook, plate and serve every course. You stay at the table with your guests.</p>
       <Actions place="hero" note />
+      <ul class="hero__trust card" aria-label="Why book Chef Alan">
+        {trustRow.map((t) => <li><b>{t.value}</b><small>{t.label}</small></li>)}
+      </ul>
     </div>
     <div class="hero__art">
       <div class="hero__glow"></div>
-      <Photo name="chef-alan" alt="Chef Alan Cefai preparing food in a professional kitchen" priority class="hero__main" sizes="(min-width: 1024px) 460px, 90vw" position="50% 18%" />
+      <Photo name="chef-alan" alt="Chef Alan Cefai in a white chef jacket at a kitchen counter" priority class="hero__main" sizes="(min-width: 1024px) 460px, 90vw" position="50% 18%" />
       <Photo name="baked-camembert" alt="Plated starter of baked camembert and grilled courgette" priority class="hero__dish" sizes="220px" />
       <div class="hero__sign"><b>I’m Alan.</b><span>I plan your menu and I cook it.</span></div>
     </div>
@@ -50,6 +54,11 @@ const words = ['Savour.', 'Share.', 'Remember.']; // the typing words
   .hero__facts > li { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem; }
   .hero__facts > li + li { border-left: 1px solid var(--border); }
   .hero__facts :global(svg) { flex: none; color: var(--gold-text); }
+  .hero__trust { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; overflow: hidden; }
+  .hero__trust li { padding: 0.75rem 0.5rem 0.7rem; text-align: center; }
+  .hero__trust li + li { border-left: 1px solid var(--border); }
+  .hero__trust b { display: block; font: 700 1.45rem/1.1 var(--font-heading); color: var(--gold-text); font-variant-numeric: lining-nums; }
+  .hero__trust small { display: block; margin-top: 0.2rem; font-size: 0.73rem; line-height: 1.3; color: var(--muted); }
   small { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
   li b { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.4; }
   @media (min-width: 640px) and (max-width: 1023px) { h1 { font-size: 3.4rem; } }
