@@ -40,7 +40,7 @@ export const stats = [
   { value: '25+', label: 'Years of cooking', note: 'In restaurants, villas, homes and on yachts' },
   { value: '100%', label: 'Recommend him', note: 'On the Earthly Foods Facebook page' },
   { value: '25', label: 'Facebook reviews', note: 'Read them on the Earthly Foods page' },
-  { value: '3,000+', label: 'Facebook followers', note: 'Following Earthly Foods by Chef Alan' },
+  { value: '5,900+', label: 'Facebook followers', note: 'On Chef Alan’s Facebook profile' },
 ];
 export const statsNote = 'Facebook figures from December 2026.';
 
