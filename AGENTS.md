@@ -36,6 +36,7 @@ The user may write in Bangla or Banglish. Answer in the same language, in short 
 - **Change a photo:** replace the file and keep the name. Update the `alt` text where the photo is used.
 - **Add an article:** copy an `.md` file. Fill in every field at the top. The file name becomes the web address.
 - **After his move to Ireland:** update `availability`, `baseTown` and `baseCountry` in `site.ts`, then search for "January 2027" in `src`.
+- **After a real content change:** update `lastUpdated` in `site.ts`. Leave it alone for small code or design fixes.
 - **Never change a page address** unless asked. If you must, add a redirect in `astro.config.mjs`.
 
 ## Facts and honesty
