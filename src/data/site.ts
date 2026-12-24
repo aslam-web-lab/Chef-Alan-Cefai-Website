@@ -30,6 +30,10 @@ export const site = {
   ctaShort: 'Book Chef',
   ctaSecond: 'See the Menus',
   ctaNote: 'Tell me your date, guest count and dietary needs. No obligation.',
+
+  // The date the site text was last checked. Shown to Google in the hidden data.
+  // Change it when the content changes, not on small code fixes.
+  lastUpdated: '2026-12-24',
 };
 
 export const whatsappUrl = (text = site.whatsappMessage) =>

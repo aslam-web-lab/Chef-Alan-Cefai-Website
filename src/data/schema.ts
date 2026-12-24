@@ -4,7 +4,7 @@ import { site } from './site';
 import { services } from './services';
 
 export const baseGraph = (base: string) => [
-  { '@type': 'WebSite', '@id': `${base}#website`, url: base, name: site.name, alternateName: site.foodBrand, inLanguage: 'en', publisher: { '@id': `${base}#business` } },
+  { '@type': 'WebSite', '@id': `${base}#website`, url: base, name: site.name, alternateName: site.foodBrand, inLanguage: 'en', sameAs: [site.facebookProfile, site.facebookPage, site.instagram], publisher: { '@id': `${base}#business` } },
   {
     '@type': 'Person', '@id': `${base}#person`, name: site.name, alternateName: site.fullName, jobTitle: site.jobTitle, url: `${base}about/`,
     description: 'Maltese private chef with more than 25 years of cooking experience, working in Malta and moving to West Cork, Ireland, in January 2027.',

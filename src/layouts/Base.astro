@@ -31,8 +31,8 @@ const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     ...baseGraph(base.href),
-    { '@type': pageType, '@id': `${url}#page`, url, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${base.href}#website` }, about: { '@id': `${base.href}#business` } },
-    ...(crumbs ? [crumbSchema(crumbs, url, base.href)] : []),
+    { '@type': pageType, '@id': `${url}#page`, url, name: title, description, inLanguage: 'en', dateModified: site.lastUpdated, isPartOf: { '@id': `${base.href}#website` }, about: { '@id': `${base.href}#business` } },
+    crumbSchema(crumbs ?? [], url, base.href),
     ...(faqs ? [faqSchema(faqs, url)] : []),
     ...schema,
   ],
