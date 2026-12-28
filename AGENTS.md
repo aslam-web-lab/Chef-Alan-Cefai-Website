@@ -24,6 +24,7 @@ The user may write in Bangla or Banglish. Answer in the same language, in short 
 | Sections used on many pages | `src/components/sections/` |
 | Header, footer, WhatsApp button, cookie box | `src/components/layout/` |
 | Animations | `src/scripts/motion.ts` |
+| Smooth wheel scrolling | `src/scripts/smooth.ts` |
 | Enquiry form | `src/components/sections/EnquiryForm.astro`, `src/scripts/forms.ts` |
 | SEO tags | `src/layouts/Base.astro`; hidden data for Google: `src/data/schema.ts` |
 | Domain, form key, Google Tag Manager | `.env` (copy `.env.example`) |
