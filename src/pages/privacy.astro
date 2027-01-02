@@ -1,7 +1,7 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { site } from '../data/site';
-const key = import.meta.env.PUBLIC_WEB3FORMS_KEY, gtm = import.meta.env.PUBLIC_GTM_ID;
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY;
 ---
 <Legal name="Privacy" path="/privacy/" title="Privacy | Chef Alan Cefai" description="How Chef Alan Cefai uses the details you send with an enquiry, how long they are kept and what rights you have under GDPR.">
   <p>This page explains what happens to your details when you use this website. The person responsible is {site.name} ({site.foodBrand}). Write to <a href={`mailto:${site.email}`}>{site.email}</a> with any question.</p>
@@ -20,7 +20,7 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY, gtm = import.meta.env.PUBLIC_G
   <h2>How long are they kept?</h2>
   <p>Enquiries that do not become a booking are deleted when they are no longer needed. Booking records may be kept longer where tax law requires it.</p>
   <h2>What is stored in your browser?</h2>
-  <p>Your light or dark choice{gtm ? ', your cookie choice' : ''} and the dishes you tick on the Menus page. See the <a href="/cookies/">cookies page</a>.</p>
+  <p>Your light or dark choice, your cookie choice and the dishes you tick on the Menus page. See the <a href="/cookies/">cookies page</a>.</p>
   <h2>What are your rights?</h2>
   <p>You can ask to see, correct, delete, move or limit your data, and you can object to its use. Send an email to {site.email}. You can also complain to the <a href="https://www.dataprotection.ie/">Data Protection Commission</a> in Ireland or the <a href="https://idpc.org.mt/">Information and Data Protection Commissioner</a> in Malta.</p>
 </Legal>

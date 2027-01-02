@@ -1,14 +1,69 @@
 ---
-/* Only appears when PUBLIC_GTM_ID is set in .env. Nothing loads before "Accept". */
-const id = import.meta.env.PUBLIC_GTM_ID;
+/* Cookie consent. The settings box opens on the first visit and the round button (bottom left) opens it again. Nothing is loaded before the visitor chooses. */
+import Icon from '../ui/Icon.astro';
+const gtm = import.meta.env.PUBLIC_GTM_ID;
 ---
-{id && (
-  <div class="consent" data-consent={id} role="region" aria-label="Cookie choice" hidden>
-    <p>We would like to count visits to see which pages help people. <a class="textlink" href="/cookies/">Read about cookies</a>.</p>
-    <div class="actions"><button class="btn btn--ghost btn--small" type="button" data-choice="no">Reject</button><button class="btn btn--ghost btn--small" type="button" data-choice="yes">Accept</button></div>
+<dialog class="consent" data-consent aria-labelledby="consent-title">
+  <button class="consent__close" type="button" data-consent-close aria-label="Close cookie settings"><Icon name="close" size={18} /></button>
+  <h2 class="consent__title" id="consent-title">Cookie settings</h2>
+  <p class="consent__lead">Choose which cookies to allow. You can change this at any time with the cookie button at the bottom left of the page.</p>
+  <div class="consent__list">
+    <label class="consent__row">
+      <span class="consent__text"><b>Necessary</b><span>Core page functions and your cookie choice. Always on.</span></span>
+      <input class="consent__input" type="checkbox" checked disabled />
+    </label>
+    <label class="consent__row">
+      <span class="consent__text"><b>Analytics</b><span>Statistics on how the site is used.{gtm ? ' Services: Google Tag Manager.' : ''}</span></span>
+      <input class="consent__input" type="checkbox" data-consent-analytics />
+    </label>
+    <label class="consent__row">
+      <span class="consent__text"><b>Marketing</b><span>Measuring and targeting ads.</span></span>
+      <input class="consent__input" type="checkbox" data-consent-marketing />
+    </label>
   </div>
-)}
+  <div class="consent__actions">
+    <button class="btn btn--ghost btn--small" type="button" data-consent-reject>Reject all</button>
+    <button class="btn btn--primary btn--small" type="button" data-consent-save>Save choice</button>
+  </div>
+</dialog>
+<button class="cookie-btn" type="button" data-consent-open aria-label="Cookie settings" title="Cookie settings" hidden>
+  <Icon name="cookie" size={22} />
+</button>
 <style>
-  .consent { position: fixed; left: 1rem; bottom: 1rem; z-index: 45; width: min(26rem, calc(100% - 2rem)); padding: 1.2rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-hover); font-size: 0.9rem; }
-  .actions { margin-top: 0.9rem; }
+  :global(html.is-locked) { overflow: hidden; }
+  /* Docked to the left side of the screen and centred top to bottom. */
+  .consent { inset: 0; width: min(38rem, calc(100vw - 1.5rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; margin-left: clamp(0.75rem, 3vw, 2.5rem); padding: clamp(1.15rem, 3.5vw, 1.8rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--foreground); box-shadow: var(--shadow-hover); overflow: auto; overscroll-behavior: contain; }
+  .consent::backdrop { background: rgb(18 16 12 / 0.55); }
+  .consent[open] { animation: consent-in 0.25s var(--ease); }
+  @keyframes consent-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  .consent__close { position: absolute; top: 0.6rem; right: 0.6rem; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted); transition: background-color 0.2s, color 0.2s; }
+  .consent__close:hover { background: var(--secondary); color: var(--foreground); }
+  .consent__title { padding-right: 2.5rem; font-family: var(--font-body); font-size: clamp(1.25rem, 2.5vw, 1.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+  .consent__lead { margin-top: 0.7rem; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+  .consent__list { margin-top: 1.3rem; border-block: 1px solid var(--border); }
+  .consent__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; cursor: pointer; }
+  .consent__row + .consent__row { border-top: 1px solid var(--border); }
+  .consent__text { display: grid; gap: 0.2rem; min-width: 0; }
+  .consent__text b { font-size: 0.98rem; font-weight: 700; }
+  .consent__text span { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+  .consent__input { appearance: none; -webkit-appearance: none; flex: none; width: 1.4rem; height: 1.4rem; margin: 0; border: 2px solid var(--border); border-radius: 0.35rem; background-color: var(--card); background-repeat: no-repeat; background-position: center; background-size: 68%; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, opacity 0.15s; }
+  .consent__input:checked { background-color: var(--primary); border-color: var(--primary); background-image: var(--check-on); }
+  .consent__input:disabled { cursor: default; opacity: 0.45; }
+  .consent__row:has(.consent__input:disabled) { cursor: default; }
+  .consent__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+  @media (max-width: 479px) { .consent__actions .btn { flex: 1 1 0; padding-inline: 0.8rem; } .consent__row { padding: 0.85rem 0; } }
+  /* Short screens, such as a phone held sideways: tighter rows so the buttons stay in view. */
+  @media (max-height: 520px) {
+    .consent { padding: 0.9rem 1.1rem; }
+    .consent__close { top: 0.35rem; right: 0.35rem; }
+    .consent__lead { margin-top: 0.35rem; font-size: 0.88rem; line-height: 1.45; }
+    .consent__list { margin-top: 0.6rem; }
+    .consent__row { padding: 0.5rem 0; }
+    .consent__text span { font-size: 0.82rem; line-height: 1.35; }
+    .consent__actions { margin-top: 0.7rem; }
+  }
+  .cookie-btn { position: fixed; left: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 40; display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 26px -8px rgb(0 0 0 / 0.45); transition: transform 0.2s; }
+  .cookie-btn:hover { transform: scale(1.06); }
+  @media (max-width: 1023px) { .cookie-btn { left: 1rem; bottom: calc(4.9rem + env(safe-area-inset-bottom)); width: 2.75rem; height: 2.75rem; } }
+  @media print { .consent, .cookie-btn { display: none !important; } }
 </style>
