@@ -1,4 +1,4 @@
-/* Cookie settings: opens on the first visit, remembers the choice, and loads Google Tag Manager only when analytics is allowed. */
+/* Cookie consent: a small banner asks on the first visit, the settings box (three choices) opens from it, and Google Tag Manager loads only when analytics is allowed. */
 type Choice = { analytics: boolean; marketing: boolean };
 
 const KEY = 'cookies';
@@ -20,6 +20,7 @@ const save = (choice: Choice) => { try { localStorage.setItem(KEY, JSON.stringif
 
 export function consent() {
   const dialog = document.querySelector<HTMLDialogElement>('[data-consent]');
+  const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
   const button = document.querySelector<HTMLElement>('[data-consent-open]');
   if (!dialog) return;
   const analytics = dialog.querySelector<HTMLInputElement>('[data-consent-analytics]')!;
@@ -49,7 +50,10 @@ export function consent() {
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
     lock(true);
   };
+  const showBanner = () => banner?.removeAttribute('hidden');
+  const hideBanner = () => banner?.setAttribute('hidden', '');
   const showButton = () => button?.removeAttribute('hidden');
+  const hideButton = () => button?.setAttribute('hidden', '');
   const showSaved = () => {
     const saved = read();
     if (saved) { analytics.checked = saved.analytics; marketing.checked = saved.marketing; }
@@ -59,16 +63,22 @@ export function consent() {
     tell(choice);
     dialog.close();
     lock(false);
+    hideBanner();
     showButton();
     if (choice.analytics) load();
   };
+  const reject = () => { analytics.checked = false; marketing.checked = false; finish({ analytics: false, marketing: false }); };
 
   dialog.querySelector<HTMLElement>('[data-consent-save]')!.addEventListener('click', () => finish({ analytics: analytics.checked, marketing: marketing.checked }));
-  dialog.querySelector<HTMLElement>('[data-consent-reject]')!.addEventListener('click', () => { analytics.checked = false; marketing.checked = false; finish({ analytics: false, marketing: false }); });
-  dialog.querySelector<HTMLElement>('[data-consent-close]')!.addEventListener('click', () => { analytics.checked = false; marketing.checked = false; finish({ analytics: false, marketing: false }); });
+  dialog.querySelector<HTMLElement>('[data-consent-reject]')!.addEventListener('click', reject);
+  dialog.querySelector<HTMLElement>('[data-consent-close]')!.addEventListener('click', reject);
   /* Esc closes the box too: that means "necessary only". */
-  dialog.addEventListener('cancel', (e) => { e.preventDefault(); analytics.checked = false; marketing.checked = false; finish({ analytics: false, marketing: false }); });
+  dialog.addEventListener('cancel', (e) => { e.preventDefault(); reject(); });
   dialog.addEventListener('close', () => lock(false));
+
+  banner?.querySelector<HTMLElement>('[data-consent-accept]')?.addEventListener('click', () => finish({ analytics: true, marketing: true }));
+  banner?.querySelector<HTMLElement>('[data-consent-reject]')?.addEventListener('click', reject);
+  banner?.querySelector<HTMLElement>('[data-consent-settings]')?.addEventListener('click', () => { showSaved(); open(); });
 
   button?.addEventListener('click', () => { showSaved(); open(); });
   document.querySelectorAll<HTMLElement>('[data-cookie-reset]').forEach((el) => el.addEventListener('click', () => { showSaved(); open(); }));
@@ -76,9 +86,11 @@ export function consent() {
   const saved = read();
   if (saved) {
     showSaved();
+    hideBanner();
     showButton();
     if (saved.analytics) load();
   } else {
-    open();
+    hideButton();
+    showBanner();
   }
 }
