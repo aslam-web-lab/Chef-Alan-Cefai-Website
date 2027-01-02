@@ -7,4 +7,5 @@ import { filters } from './filters';
 import { lightbox } from './lightbox';
 import { forms } from './forms';
 import { extras } from './extras';
-[nav, motion, smooth, reviews, filters, lightbox, forms, extras].forEach((start) => start());
+import { consent } from './consent';
+[nav, motion, smooth, reviews, filters, lightbox, forms, extras, consent].forEach((start) => start());
