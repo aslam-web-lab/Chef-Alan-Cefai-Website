@@ -14,11 +14,11 @@ const gtm = import.meta.env.PUBLIC_GTM_ID;
     </label>
     <label class="consent__row">
       <span class="consent__text"><b>Analytics</b><span>Statistics on how the site is used.{gtm ? ' Services: Google Tag Manager.' : ''}</span></span>
-      <input class="consent__input" type="checkbox" data-consent-analytics />
+      <input class="consent__input" type="checkbox" data-consent-analytics checked />
     </label>
     <label class="consent__row">
       <span class="consent__text"><b>Marketing</b><span>Measuring and targeting ads.</span></span>
-      <input class="consent__input" type="checkbox" data-consent-marketing />
+      <input class="consent__input" type="checkbox" data-consent-marketing checked />
     </label>
   </div>
   <div class="consent__actions">
@@ -27,12 +27,12 @@ const gtm = import.meta.env.PUBLIC_GTM_ID;
   </div>
 </dialog>
 <button class="cookie-btn" type="button" data-consent-open aria-label="Cookie settings" title="Cookie settings" hidden>
-  <Icon name="cookie" size={22} />
+  <Icon name="cookie" size={26} />
 </button>
 <style>
   :global(html.is-locked) { overflow: hidden; }
-  /* Docked to the left side of the screen and centred top to bottom. */
-  .consent { inset: 0; width: min(38rem, calc(100vw - 1.5rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; margin-left: clamp(0.75rem, 3vw, 2.5rem); padding: clamp(1.15rem, 3.5vw, 1.8rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--foreground); box-shadow: var(--shadow-hover); overflow: auto; overscroll-behavior: contain; }
+  /* Centred on the screen like the reference. */
+  .consent { inset: 0; width: min(38rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(1.15rem, 3.5vw, 1.8rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--foreground); box-shadow: var(--shadow-hover); overflow: auto; overscroll-behavior: contain; }
   .consent::backdrop { background: rgb(18 16 12 / 0.55); }
   .consent[open] { animation: consent-in 0.25s var(--ease); }
   @keyframes consent-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
@@ -62,8 +62,14 @@ const gtm = import.meta.env.PUBLIC_GTM_ID;
     .consent__text span { font-size: 0.82rem; line-height: 1.35; }
     .consent__actions { margin-top: 0.7rem; }
   }
-  .cookie-btn { position: fixed; left: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 40; display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 26px -8px rgb(0 0 0 / 0.45); transition: transform 0.2s; }
+  /* Round cookie button, bottom left, level with the WhatsApp button on the right. */
+  .cookie-btn { position: fixed; left: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 40; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 26px -8px rgb(0 0 0 / 0.45); transition: transform 0.2s; }
   .cookie-btn:hover { transform: scale(1.06); }
-  @media (max-width: 1023px) { .cookie-btn { left: 1rem; bottom: calc(4.9rem + env(safe-area-inset-bottom)); width: 2.75rem; height: 2.75rem; } }
+  @media (max-width: 1023px) {
+    .cookie-btn { left: 1rem; width: 3.2rem; height: 3.2rem; }
+    /* Steps up with the WhatsApp button while the booking bar is showing. */
+    :global(.mobile-bar.is-up) ~ .cookie-btn { transform: translateY(-4.4rem); }
+    :global(.mobile-bar.is-up) ~ .cookie-btn:hover { transform: translateY(-4.4rem) scale(1.06); }
+  }
   @media print { .consent, .cookie-btn { display: none !important; } }
 </style>
