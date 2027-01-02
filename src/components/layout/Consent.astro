@@ -1,8 +1,16 @@
 ---
-/* Cookie consent. The settings box opens on the first visit and the round button (bottom left) opens it again. Nothing is loaded before the visitor chooses. */
+/* Cookie consent. A small banner (bottom left) asks on the first visit; "Settings" opens the box with the three choices, and the round button (bottom left) opens it again later. Nothing is loaded before the visitor chooses. */
 import Icon from '../ui/Icon.astro';
 const gtm = import.meta.env.PUBLIC_GTM_ID;
 ---
+<aside class="cc-banner" data-consent-banner aria-label="Cookie choice" hidden>
+  <p><b>We use cookies.</b> Necessary cookies keep this site working. With your consent we also use analytics and marketing cookies. More on our <a href="/cookies/">cookies page</a>.</p>
+  <div class="cc-banner__actions">
+    <button class="cc-btn" type="button" data-consent-reject>Reject all</button>
+    <button class="cc-btn" type="button" data-consent-settings>Settings</button>
+    <button class="cc-btn cc-btn--solid" type="button" data-consent-accept>Accept all</button>
+  </div>
+</aside>
 <dialog class="consent" data-consent aria-labelledby="consent-title">
   <button class="consent__close" type="button" data-consent-close aria-label="Close cookie settings"><Icon name="close" size={18} /></button>
   <h2 class="consent__title" id="consent-title">Cookie settings</h2>
@@ -31,6 +39,24 @@ const gtm = import.meta.env.PUBLIC_GTM_ID;
 </button>
 <style>
   :global(html.is-locked) { overflow: hidden; }
+  /* Small banner, bottom left, like the reference site. It sits on the page and never covers it. */
+  .cc-banner { position: fixed; left: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 45; width: min(31rem, calc(100vw - 2.5rem)); padding: 1rem 1.15rem; border-radius: var(--radius); background: var(--primary); color: var(--on-primary); box-shadow: 0 16px 36px -10px rgb(0 0 0 / 0.45); font-size: 0.9rem; line-height: 1.55; transition: transform 0.35s var(--ease); }
+  .cc-banner b { font-weight: 700; }
+  .cc-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .cc-banner__actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.9rem; }
+  .cc-btn { min-height: 40px; padding: 0.5rem 1rem; border: 1px solid color-mix(in srgb, var(--on-primary) 45%, transparent); border-radius: var(--radius); background: transparent; color: inherit; font-size: 0.88rem; font-weight: 600; line-height: 1.2; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+  .cc-btn:hover { background: color-mix(in srgb, var(--on-primary) 15%, transparent); }
+  .cc-btn--solid { background: var(--on-primary); border-color: var(--on-primary); color: var(--primary); }
+  .cc-btn--solid:hover { background: color-mix(in srgb, var(--on-primary) 88%, var(--primary)); }
+  @media (max-width: 479px) {
+    .cc-banner { left: 0.75rem; right: 0.75rem; width: auto; bottom: calc(0.75rem + env(safe-area-inset-bottom)); padding: 0.85rem 0.9rem; font-size: 0.85rem; line-height: 1.5; }
+    .cc-banner__actions { gap: 0.4rem; margin-top: 0.75rem; }
+    .cc-btn { flex: 1 1 0; min-height: 42px; padding-inline: 0.5rem; font-size: 0.82rem; }
+  }
+  @media (max-width: 1023px) {
+    /* Steps up with the WhatsApp button while the booking bar is showing. */
+    :global(.mobile-bar.is-up) ~ .cc-banner { transform: translateY(-4.4rem); }
+  }
   /* Centred on the screen like the reference. */
   .consent { inset: 0; width: min(38rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(1.15rem, 3.5vw, 1.8rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--foreground); box-shadow: var(--shadow-hover); overflow: auto; overscroll-behavior: contain; }
   .consent::backdrop { background: rgb(18 16 12 / 0.55); }
@@ -71,5 +97,5 @@ const gtm = import.meta.env.PUBLIC_GTM_ID;
     :global(.mobile-bar.is-up) ~ .cookie-btn { transform: translateY(-4.4rem); }
     :global(.mobile-bar.is-up) ~ .cookie-btn:hover { transform: translateY(-4.4rem) scale(1.06); }
   }
-  @media print { .consent, .cookie-btn { display: none !important; } }
+  @media print { .consent, .cookie-btn, .cc-banner { display: none !important; } }
 </style>
